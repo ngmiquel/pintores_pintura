@@ -21,6 +21,7 @@
   --ok:#1f844b;
   --ok-bg:#e6f6ed;
   --bad:#c8372d;
+  --bad-bg:#fdecec;
   --warn:#9d6b09;
   --warn-bg:#fff5d6;
   --shadow:0 6px 22px rgba(26,33,56,.08);
@@ -186,13 +187,27 @@ button.sm{padding:8px 11px;font-size:.8rem;border-radius:9px}
 .end-score{font:700 2.2rem/1.1 Georgia,"Times New Roman",serif;color:var(--primary);margin:4px 0}
 .end-sub{color:var(--mut);font-size:.9rem;margin:4px 0 10px}
 .emoji-bar{font-size:1.05rem;letter-spacing:2px;margin:10px 0;word-break:break-all}
-.name-form{display:flex;gap:8px;margin-top:14px}
-.name-form input{
-  flex:1;min-width:0;padding:12px 13px;border-radius:11px;
-  border:1.5px solid var(--line);background:var(--bg);color:var(--fg);
-  font:500 .95rem system-ui,sans-serif;
+
+/* Formulario guiado Nombre + Inicial */
+.name-form{display:flex;flex-direction:column;gap:8px;margin-top:14px;text-align:left}
+.name-fields{display:grid;grid-template-columns:1fr 84px;gap:8px}
+.field label{
+  display:block;font-size:.72rem;font-weight:700;color:var(--mut);
+  margin:0 0 4px 2px;text-transform:uppercase;letter-spacing:.4px;
 }
-.name-form input:focus{outline:2px solid var(--primary);border-color:transparent;background:#fff}
+.field input{
+  width:100%;padding:11px 12px;border-radius:11px;
+  border:1.5px solid var(--line);background:var(--bg);color:var(--fg);
+  font:600 .95rem system-ui,sans-serif;
+}
+.field input:focus{outline:2px solid var(--primary);border-color:transparent;background:#fff}
+#ulast{text-align:center;text-transform:uppercase}
+.form-hint{font-size:.76rem;color:var(--mut);margin:0;text-align:center}
+.form-err{
+  font-size:.82rem;font-weight:600;color:var(--bad);background:var(--bad-bg);
+  border:1px solid #f4c2be;border-radius:10px;padding:8px 10px;text-align:center;
+}
+#save-btn{width:100%;padding:12px;font-size:.92rem}
 .end-btns{display:flex;gap:8px;margin-top:12px}
 .end-btns button{flex:1;padding:12px}
 
@@ -348,11 +363,22 @@ button.sm{padding:8px 11px;font-size:.8rem;border-radius:9px}
       <p class="end-sub" id="finp"></p>
       <div class="emoji-bar" id="emojis"></div>
 
-      <form class="name-form" id="save-form">
-        <input id="uname" type="text" maxlength="18" placeholder="Tu nombre para el ranking..." autocomplete="nickname" required>
-        <button id="save-btn" type="submit">Guardar</button>
+      <form class="name-form" id="save-form" novalidate>
+        <div class="name-fields">
+          <div class="field">
+            <label for="ufirst">Nombre</label>
+            <input id="ufirst" type="text" maxlength="15" placeholder="Ej: Laura" autocomplete="given-name" required>
+          </div>
+          <div class="field">
+            <label for="ulast">Inicial</label>
+            <input id="ulast" type="text" maxlength="1" placeholder="M" autocomplete="family-name" required>
+          </div>
+        </div>
+        <p class="form-hint">Se publicará como <b>Nombre + inicial</b> (ej. Laura M.). Solo letras.</p>
+        <div id="save-err" class="form-err" hidden></div>
+        <button id="save-btn" type="submit">Guardar en el ranking</button>
       </form>
-      <div id="save-note" style="font-size:.84rem;color:var(--ok);margin-top:8px;font-weight:600" hidden></div>
+      <div id="save-note" style="font-size:.86rem;color:var(--ok);margin-top:10px;font-weight:700" hidden></div>
 
       <div class="end-btns">
         <button class="alt" id="share-btn" type="button">Compartir</button>
@@ -404,7 +430,7 @@ const W = 2408, H = 1520;
 const RANKING_JSON_URL = "https://pintores-f1c3b-default-rtdb.europe-west1.firebasedatabase.app/scores.json";
 const LS_KEY = "pesebre_ranking_v2";
 
-// [nombre, papel, x, y, polígono, texto] (coordenadas originales intactas)
+// [nombre, papel, x, y, polígono, texto] (zonas originales intactas)
 const A = [
 ["Joan Miró","Rey",1851,617,[[1815,345],[1870,345],[1872,395],[1895,420],[1895,480],[1912,520],[1910,880],[1800,890],[1790,540],[1805,480],[1810,400]],"Pintor, escultor y ceramista catalán (1893-1983). Creó un mundo propio de estrellas, pájaros y colores primarios, a medio camino entre el surrealismo y el juego de un niño. Puedes ver su obra en la Fundació Joan Miró, en Montjuïc."],
 ["Berthe Morisot","Reina",1952,614,[[1915,348],[1970,348],[1975,385],[1990,420],[1985,480],[2010,520],[2005,870],[1905,880],[1895,520],[1900,420],[1915,385]],"Pintora francesa (1841-1895) y una de las fundadoras del impresionismo. Pintó escenas íntimas de la vida diaria con pinceladas rápidas y luminosas, y expuso con el grupo impresionista cuando casi ninguna mujer lo hacía."],
@@ -440,9 +466,110 @@ const ar = p => Math.abs(p.reduce((s, q, i) => {
 }, 0)) / 2;
 A.forEach(a => a.ar = ar(a[4]));
 
-let order = [], idx = 0, score = 0, tries = 0, locked = false, finished = false;
-let results = [], segStates = [], found = new Set(), elapsedSec = 0;
-let timerId = null, toastTimer = null, lastSavedId = null;
+/* ---------------- FILTRO DE NOMBRES + FORMATO ESTRICTO ---------------- */
+const ALLOWED_FIRST_RE = /^[A-Za-zÁÉÍÓÚÀÈÌÒÙÏÜÑÇáéíóúàèìòùïüñç]{2,15}( [A-Za-zÁÉÍÓÚÀÈÌÒÙÏÜÑÇáéíóúàèìòùïüñç]{2,10})?$/;
+const ALLOWED_LAST_RE = /^[A-Za-zÁÉÍÓÚÀÈÌÒÙÏÜÑÇáéíóúàèìòùïüñç]$/;
+
+// Subcadenas prohibidas (insultos ES/CA/EN + personajes polémicos/criminales/dictadores)
+const BAN_SUB = [
+  // Personajes polémicos, dictadores, criminales, terrorismo y política
+  "hitler","hittler","adolf","epstein","epstien","netanyah","stalin","mussolini","franco",
+  "pinochet","binladen","osama","saddam","gadafi","gaddafi","mengele","himmler","goebbels",
+  "polpot","videla","maduro","chavez","putin","kimjong","trump","diddy","pdiddy","dahmer",
+  "bundy","manson","breivik","hamas","hezbol","alqaeda","daesh","taliban","nazi","gestapo",
+  "auschwitz","holocaust","kuklux","fascist","abascal","ayuso","puigdemont","feijoo",
+  "sanchez","biden","obama","zelensk","milei","bolsonar",
+  // Castellano
+  "puta","puto","puton","putit","hijoput","hijodeput","hdp","cabron","gilipoll","subnormal",
+  "retrasad","imbecil","idiota","estupid","maricon","marica","boller","zorra","guarra",
+  "mierda","cagar","cagon","joder","jodid","follar","follad","follon","polla","cipote",
+  "verga","picha","coño","chocho","ojete","escroto","testicul","semen","pajero","pajiller",
+  "mamada","mamon","chupap","comep","lamecul","violador","violar","pedofil","pederast",
+  "incest","suicid","asesin","terrorist","cocain","heroin","marihuan","porno","capull",
+  "malparid","gonorre","hostia","ostia","caracul","comemierd","soplap",
+  // Català
+  "filldeput","malparit","cabro","collon","merda","fotre","fotut","xona","carall",
+  "meuca","bagassa","porca","cagada","pixar","xuclap","llepac","marico","putada","capdecon",
+  // English
+  "fuck","shit","bitch","cunt","dick","cock","pussy","whore","slut","bastard","nigger",
+  "nigga","faggot","retard","penis","vagina","boobs","tits","hentai","milf","bdsm",
+  "rapist","incel","cuck","wanker","twat","arsehole","asshole","blowjob","handjob",
+  "dildo","cumshot","jizz","skank"
+];
+
+// Palabras cortas solo bloqueadas si coinciden como palabra completa (evita falsos positivos como Mariano o Violeta)
+const BAN_EXACT = new Set([
+  "ano","ass","cum","sex","sexo","gay","fag","hoe","tit","fuk","fck","wtf","stfu","kys",
+  "eta","kkk","ss","piss","crap","suck","boob","nude","pito","culo","paja","teta","cono",
+  "cony","figa","nabo","pene","rape","pedo","mao","vox","psoe","isis","facha","perra",
+  "cerda","cerdo","tonto","tonta","bobo","boba","coca","porro","porros"
+]);
+
+function normalizeText(str) {
+  return str
+    .toLowerCase()
+    .replace(/ñ/g, "__enye__")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/__enye__/g, "ñ")
+    .replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e")
+    .replace(/4/g, "a").replace(/5/g, "s").replace(/7/g, "t")
+    .replace(/@/g, "a").replace(/\$/g, "s");
+}
+
+function isCleanName(firstRaw, lastRaw) {
+  const fullPlain = normalizeText(`${firstRaw} ${lastRaw}`);
+  const firstPlain = normalizeText(firstRaw);
+  const words = firstPlain.split(/\s+/).filter(Boolean);
+
+  // Palabras exactas prohibidas
+  for (const w of words) {
+    const wNoN = w.replace(/ñ/g, "n");
+    const wFold = wNoN.replace(/(.)\1{2,}/g, "$1").replace(/([aeiou])\1+/g, "$1");
+    if (BAN_EXACT.has(w) || BAN_EXACT.has(wNoN) || BAN_EXACT.has(wFold)) return false;
+  }
+
+  // Comprueba tanto el nombre solo como unido a la inicial (evita trucos como "Hitle" + "r")
+  const candidates = [firstPlain, fullPlain].flatMap(s => {
+    const compact = s.replace(/[^a-zñ]/g, "");
+    const noN = compact.replace(/ñ/g, "n");
+    const folded = noN.replace(/(.)\1{2,}/g, "$1").replace(/([aeiou])\1+/g, "$1");
+    return [compact, noN, folded];
+  });
+
+  for (const c of candidates) {
+    for (const bad of BAN_SUB) {
+      if (c.includes(bad)) return false;
+    }
+  }
+  return true;
+}
+
+function formatDisplayName(firstRaw, lastRaw) {
+  const cleanFirst = firstRaw
+    .trim()
+    .replace(/\s+/g, " ")
+    .split(" ")
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    .join(" ");
+  const cleanLast = lastRaw.trim().charAt(0).toUpperCase();
+  return `${cleanFirst} ${cleanLast}.`;
+}
+
+// Limpieza en vivo: solo permite letras (y un espacio en Nombre)
+$("ufirst").addEventListener("input", e => {
+  e.target.value = e.target.value
+    .replace(/[^A-Za-zÁÉÍÓÚÀÈÌÒÙÏÜÑÇáéíóúàèìòùïüñç ]/g, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/^ /, "");
+  $("save-err").hidden = true;
+});
+$("ulast").addEventListener("input", e => {
+  e.target.value = e.target.value
+    .replace(/[^A-Za-zÁÉÍÓÚÀÈÌÒÙÏÜÑÇáéíóúàèìòùïüñç]/g, "")
+    .slice(0, 1)
+    .toUpperCase();
+  $("save-err").hidden = true;
+});
 
 /* ---------------- ZOOM DIRECTO CON LOS DEDOS (PINCH + PAN) ---------------- */
 const vwrap = $("vwrap"), stage = $("stage");
@@ -476,7 +603,6 @@ function centerOn(a) {
   applyTransform(true);
 }
 
-// Estado táctil
 let pinch = null, pan = null, tapStart = null, tapMoved = false, wasPinch = false, lastTouchEnd = 0;
 
 vwrap.addEventListener("gesturestart", e => e.preventDefault());
@@ -504,11 +630,7 @@ vwrap.addEventListener("touchstart", e => {
     tapStart = { x: t.clientX, y: t.clientY };
     tapMoved = false;
     wasPinch = false;
-    if (scale > 1) {
-      pan = { x: t.clientX, y: t.clientY, tx, ty };
-    } else {
-      pan = null;
-    }
+    pan = scale > 1 ? { x: t.clientX, y: t.clientY, tx, ty } : null;
   }
 }, { passive: false });
 
@@ -540,7 +662,6 @@ vwrap.addEventListener("touchmove", e => {
 
 vwrap.addEventListener("touchend", e => {
   if (e.touches.length === 1 && wasPinch) {
-    // Al levantar un dedo tras pellizcar, reanclamos el pan sin disparar toque
     pinch = null;
     const t = e.touches[0];
     pan = scale > 1 ? { x: t.clientX, y: t.clientY, tx, ty } : null;
@@ -559,7 +680,6 @@ vwrap.addEventListener("touchend", e => {
   }
 });
 
-// Soporte ordenador (pellizco en trackpad + clic + arrastrar con zoom)
 let mousePan = null, mouseMoved = false;
 vwrap.addEventListener("wheel", e => {
   if (!e.ctrlKey) return;
@@ -595,6 +715,10 @@ vwrap.addEventListener("click", e => {
 window.addEventListener("resize", () => applyTransform(false));
 
 /* ---------------- LÓGICA DEL JUEGO ---------------- */
+let order = [], idx = 0, score = 0, tries = 0, locked = false, finished = false;
+let results = [], segStates = [], found = new Set(), elapsedSec = 0;
+let timerId = null, toastTimer = null, lastSavedId = null;
+
 function fmtTime(sec) {
   const m = Math.floor(sec / 60), s = sec % 60;
   return `${m}:${String(s).padStart(2, "0")}`;
@@ -669,6 +793,7 @@ function start() {
   $("end").hidden = true;
   $("game").hidden = false;
   $("save-form").hidden = false;
+  $("save-err").hidden = true;
   $("save-note").hidden = true;
   $("save-btn").disabled = false;
   showRound();
@@ -777,7 +902,9 @@ function finishGame() {
   $("finp").textContent = `Aciertos a la primera · ${fmtTime(elapsedSec)} · ${msg}`;
   $("emojis").textContent = results.join("");
 
-  $("uname").value = localStorage.getItem("pesebre_last_user") || "";
+  $("ufirst").value = localStorage.getItem("pesebre_last_first") || "";
+  $("ulast").value = localStorage.getItem("pesebre_last_last") || "";
+  $("save-err").hidden = true;
   window.scrollTo({ top: 0, behavior: "smooth" });
   refreshLeaderboard();
 }
@@ -815,20 +942,15 @@ async function fetchLeaderboard() {
   return { entries: getLocalBoard(), mode: "Ranking local" };
 }
 
-async function saveScoreEntry(name) {
+async function saveScoreEntry(displayName, firstRaw, lastRaw) {
   const entry = {
     id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-    name: name.trim().slice(0, 18),
+    name: displayName,
     score,
     total: A.length,
     timeSec: elapsedSec,
     date: Date.now()
   };
-  lastSavedId = entry.id;
-  localStorage.setItem("pesebre_last_user", entry.name);
-
-  const local = normalizeList([...getLocalBoard(), entry]);
-  localStorage.setItem(LS_KEY, JSON.stringify(local));
 
   if (RANKING_JSON_URL) {
     try {
@@ -837,11 +959,20 @@ async function saveScoreEntry(name) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(entry)
       });
-      if (!res.ok) console.warn("Firebase save error:", res.status);
-    } catch (err) {
-      console.warn("Firebase save failed:", err);
+      if (!res.ok) {
+        return { ok: false, error: "Ese nombre no está permitido. Usa tu nombre y la inicial de tu apellido." };
+      }
+    } catch {
+      return { ok: false, error: "Sin conexión para guardar en el ranking. Inténtalo de nuevo." };
     }
   }
+
+  lastSavedId = entry.id;
+  localStorage.setItem("pesebre_last_first", firstRaw);
+  localStorage.setItem("pesebre_last_last", lastRaw);
+  const local = normalizeList([...getLocalBoard(), entry]);
+  localStorage.setItem(LS_KEY, JSON.stringify(local));
+  return { ok: true };
 }
 
 function renderBoard(container, entries) {
@@ -851,7 +982,6 @@ function renderBoard(container, entries) {
     return;
   }
 
-  // Podio Top 3 siempre destacado (2º - 1º - 3º)
   const pod = document.createElement("div");
   pod.className = "podium";
   const slots = [
@@ -878,7 +1008,6 @@ function renderBoard(container, entries) {
   });
   container.appendChild(pod);
 
-  // Resto de clasificados (del 4.º al 20.º)
   const rest = entries.slice(3, 20);
   if (rest.length) {
     const ol = document.createElement("ol");
@@ -903,14 +1032,48 @@ async function refreshLeaderboard() {
   renderBoard($("lb-body"), entries);
 }
 
+function showFormError(msg) {
+  const el = $("save-err");
+  el.textContent = msg;
+  el.hidden = false;
+}
+
 $("save-form").addEventListener("submit", async e => {
   e.preventDefault();
-  const name = $("uname").value.trim();
-  if (!name) return;
+  $("save-err").hidden = true;
+
+  const first = $("ufirst").value.trim().replace(/\s+/g, " ");
+  const last = $("ulast").value.trim();
+
+  if (!ALLOWED_FIRST_RE.test(first)) {
+    showFormError("Escribe tu nombre usando solo letras (entre 2 y 15 caracteres).");
+    $("ufirst").focus();
+    return;
+  }
+  if (!ALLOWED_LAST_RE.test(last)) {
+    showFormError("Añade la inicial de tu apellido (1 sola letra).");
+    $("ulast").focus();
+    return;
+  }
+  if (!isCleanName(first, last)) {
+    showFormError("Ese nombre no está permitido. Usa tu nombre real y la inicial de tu apellido.");
+    return;
+  }
+
+  const displayName = formatDisplayName(first, last);
   $("save-btn").disabled = true;
-  await saveScoreEntry(name);
+  $("save-btn").textContent = "Guardando...";
+
+  const res = await saveScoreEntry(displayName, first, last);
+  if (!res.ok) {
+    $("save-btn").disabled = false;
+    $("save-btn").textContent = "Guardar en el ranking";
+    showFormError(res.error);
+    return;
+  }
+
   $("save-form").hidden = true;
-  $("save-note").textContent = `¡Guardado en el ranking como ${name}!`;
+  $("save-note").textContent = `¡Guardado en el ranking como ${displayName}!`;
   $("save-note").hidden = false;
   await refreshLeaderboard();
   $("ranking-section").scrollIntoView({ behavior: "smooth", block: "nearest" });
