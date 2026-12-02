@@ -2,94 +2,96 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0b132b">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e8">
 <title>Busca al artista en el pesebre</title>
 <style>
 :root{
-  --bg1:#091126;--bg2:#132042;
-  --card:rgba(19,30,61,.88);--card-solid:#142042;
-  --line:rgba(244,201,93,.24);--line-soft:rgba(255,255,255,.1);
-  --fg:#f8f4ea;--mut:#b5bfd6;
-  --gold:#f4c95d;--gold-2:#ffd97d;--gold-fg:#151829;
-  --ok:#3ddc84;--ok-bg:rgba(61,220,132,.16);
-  --bad:#ff6b6b;--warn:#ffd166;
-  --shadow:0 12px 32px rgba(0,0,0,.45);
+  --bg:#f7f2e8;
+  --card:#ffffff;
+  --line:#e5dccb;
+  --line-soft:#efe8da;
+  --fg:#1a2138;
+  --mut:#687086;
+  --primary:#1d2e5c;
+  --primary-fg:#ffffff;
+  --gold:#c98f1a;
+  --gold-soft:#fff6db;
+  --gold-line:#e7bf5b;
+  --ok:#1f844b;
+  --ok-bg:#e6f6ed;
+  --bad:#c8372d;
+  --warn:#9d6b09;
+  --warn-bg:#fff5d6;
+  --shadow:0 6px 22px rgba(26,33,56,.08);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{
+html{scroll-behavior:smooth}
+body{
   margin:0;min-height:100dvh;color:var(--fg);
   font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   background:
-    radial-gradient(1.5px 1.5px at 14% 12%,rgba(255,235,170,.75),transparent),
-    radial-gradient(1.5px 1.5px at 82% 8%,rgba(255,235,170,.65),transparent),
-    radial-gradient(2px 2px at 66% 24%,rgba(255,255,255,.5),transparent),
-    radial-gradient(1px 1px at 28% 36%,rgba(255,235,170,.55),transparent),
-    radial-gradient(1.5px 1.5px at 90% 42%,rgba(255,255,255,.45),transparent),
-    radial-gradient(1.5px 1.5px at 8% 72%,rgba(255,235,170,.45),transparent),
-    radial-gradient(2px 2px at 78% 82%,rgba(255,235,170,.5),transparent),
-    linear-gradient(165deg,var(--bg1) 0%,var(--bg2) 55%,#0a1228 100%);
-  background-attachment:fixed;
+    radial-gradient(circle at 50% -8%,rgba(231,191,91,.22),transparent 52%),
+    var(--bg);
 }
 
 .app{
-  display:flex;flex-direction:column;min-height:100dvh;max-width:720px;margin:0 auto;
-  padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(14px + env(safe-area-inset-bottom,0px));
-  gap:10px;
+  display:flex;flex-direction:column;max-width:720px;margin:0 auto;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(24px + env(safe-area-inset-bottom,0px));
+  gap:11px;
 }
 
-/* Cabecera festiva */
+/* Cabecera */
 header{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
 .brand-star{
-  width:30px;height:30px;border-radius:10px;flex:0 0 auto;
-  background:linear-gradient(135deg,#ffd97d,#d99a1e);color:#14182b;
+  width:32px;height:32px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,#f4c95d,#c98f1a);color:#fff;
   display:grid;place-items:center;font-size:1rem;
-  box-shadow:0 4px 14px rgba(244,201,93,.35);
+  box-shadow:0 4px 12px rgba(201,143,26,.28);
 }
 header h1{
   margin:0;font:700 1.08rem/1.15 Georgia,"Times New Roman",serif;
   color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.brand small{display:block;font-size:.7rem;color:var(--gold);letter-spacing:.3px}
+.brand small{display:block;font-size:.72rem;color:var(--gold);font-weight:600}
 .top-actions{display:flex;gap:6px;flex:0 0 auto}
 
 /* Botones */
 button{
   font:600 .86rem/1 system-ui,sans-serif;border:0;border-radius:11px;
   padding:10px 14px;cursor:pointer;
-  background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--gold-fg);
+  background:var(--primary);color:var(--primary-fg);
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  box-shadow:0 4px 14px rgba(244,201,93,.22);
+  box-shadow:0 4px 12px rgba(29,46,92,.18);
   transition:transform .1s,opacity .15s;touch-action:manipulation;
 }
 button:active{transform:scale(.96)}
 button:disabled{opacity:.5;cursor:not-allowed}
 button.alt{
-  background:rgba(255,255,255,.07);color:var(--fg);
-  border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(6px);
+  background:var(--card);color:var(--fg);
+  border:1.5px solid var(--line);box-shadow:0 2px 8px rgba(26,33,56,.05);
 }
-button.sm{padding:8px 11px;font-size:.78rem;border-radius:9px}
+button.sm{padding:8px 11px;font-size:.8rem;border-radius:9px}
 
 /* Barra de progreso de 17 pasos */
 .progress-strip{
-  display:grid;grid-template-columns:repeat(17,1fr);gap:3px;
-  padding:0 2px;
+  display:grid;grid-template-columns:repeat(17,1fr);gap:3px;padding:0 2px;
 }
 .seg{
-  height:5px;border-radius:99px;background:rgba(255,255,255,.14);
+  height:5px;border-radius:99px;background:#e2d8c5;
   transition:background .25s,transform .25s;
 }
 .seg.cur{background:var(--gold);transform:scaleY(1.35)}
 .seg.ok{background:var(--ok)}
-.seg.mid{background:var(--warn)}
-.seg.miss{background:rgba(255,255,255,.38)}
+.seg.mid{background:#e4a823}
+.seg.miss{background:#b4bac8}
 
 /* Tarjeta objetivo */
-#game{display:flex;flex-direction:column;flex:1 1 auto;gap:10px}
+#game{display:flex;flex-direction:column;gap:10px}
 .target-card{
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:11px 14px;box-shadow:var(--shadow);backdrop-filter:blur(10px);
+  background:var(--card);border:1.5px solid var(--line);border-radius:16px;
+  padding:11px 14px;box-shadow:var(--shadow);
 }
 .meta-row{
   display:flex;justify-content:space-between;align-items:center;
@@ -97,180 +99,185 @@ button.sm{padding:8px 11px;font-size:.78rem;border-radius:9px}
 }
 .pills{display:flex;gap:6px;align-items:center}
 .pill{
-  padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.07);
-  border:1px solid var(--line-soft);font-weight:600;color:var(--fg);
+  padding:3px 9px;border-radius:999px;background:var(--bg);
+  border:1px solid var(--line);font-weight:700;color:var(--fg);
 }
-.pill.ok{color:var(--ok);background:var(--ok-bg);border-color:rgba(61,220,132,.3)}
+.pill.ok{color:var(--ok);background:var(--ok-bg);border-color:#b6e5ca}
 .target-main{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .target-who{min-width:0}
-.target-who small{display:block;font-size:.74rem;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+.target-who small{display:block;font-size:.72rem;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
 .target-who b{
-  font:700 1.42rem/1.15 Georgia,"Times New Roman",serif;
-  color:var(--gold-2);display:block;margin-top:2px;
+  font:700 1.44rem/1.15 Georgia,"Times New Roman",serif;
+  color:var(--primary);display:block;margin-top:2px;
 }
 .tries-row{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:.76rem;color:var(--mut)}
 .dots{display:inline-flex;gap:4px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);transition:opacity .2s,transform .2s}
-.dot.used{background:var(--bad);opacity:.3;transform:scale(.8)}
+.dot.used{background:var(--bad);opacity:.28;transform:scale(.8)}
 #hint-box{
   display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;
-  font-size:.8rem;font-weight:600;color:var(--gold-2);
-  background:rgba(244,201,93,.14);border:1px solid rgba(244,201,93,.35);
+  font-size:.8rem;font-weight:600;color:var(--warn);
+  background:var(--warn-bg);border:1px solid var(--gold-line);
 }
 
-/* Visor del mural: sin franjas negras en 1x, se expande al hacer zoom */
+/* Visor del mural con zoom táctil nativo por pellizco */
 .view-wrap{
   position:relative;border-radius:16px;overflow:hidden;
-  border:1.5px solid var(--line);
-  background:#070d1d;
-  box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.05) inset;
-  transition:height .2s ease;
+  border:1.5px solid var(--line);background:#101624;
+  box-shadow:0 10px 28px rgba(26,33,56,.14);
+  touch-action:pan-y;
 }
-.view-wrap.zoomed{
-  height:56dvh;min-height:300px;max-height:66dvh;
+#stage{
+  position:relative;width:100%;line-height:0;
+  transform-origin:0 0;will-change:transform;user-select:none;
 }
-#view{
-  width:100%;height:100%;overflow:hidden;
-  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
-}
-.view-wrap.zoomed #view{overflow:auto}
-#stage{position:relative;width:100%;line-height:0;user-select:none}
+#stage.anim{transition:transform .25s ease-out}
 #stage img{width:100%;height:auto;display:block;pointer-events:none;-webkit-user-drag:none}
 #stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
-/* Toast de feedback */
+.zoom-hint{
+  text-align:center;font-size:.77rem;color:var(--mut);margin:-2px 0 2px;
+}
+
+/* Toast flotante */
 #toast{
   position:absolute;left:50%;bottom:12px;transform:translateX(-50%);
   max-width:92%;padding:9px 15px;border-radius:999px;
-  font-size:.85rem;font-weight:600;text-align:center;
-  box-shadow:var(--shadow);pointer-events:none;z-index:5;
+  font-size:.84rem;font-weight:600;text-align:center;
+  box-shadow:0 6px 20px rgba(0,0,0,.28);pointer-events:none;z-index:5;
   opacity:0;transition:opacity .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 #toast.show{opacity:1}
-#toast.ok{background:#1d8a4e;color:#fff}
-#toast.bad{background:#c93838;color:#fff}
-#toast.warn{background:#2a2210;color:#ffd97d;border:1px solid #ffd97d}
-
-/* Barra inferior de controles del mural (fuera de la imagen para no tapar ovejas/personajes) */
-.controls-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  background:var(--card);border:1px solid var(--line-soft);border-radius:13px;
-  padding:7px 10px;
-}
-.tip-text{font-size:.76rem;color:var(--mut);line-height:1.25}
-.zoom-bar{display:flex;gap:4px;flex:0 0 auto}
-.zoom-bar button{
-  padding:7px 11px;font-size:.78rem;border-radius:8px;
-  background:rgba(255,255,255,.07);color:var(--fg);border:1px solid var(--line-soft);box-shadow:none;
-}
-.zoom-bar button.on{
-  background:linear-gradient(135deg,var(--gold-2),var(--gold));
-  color:var(--gold-fg);border-color:transparent;
-}
+#toast.ok{background:var(--ok);color:#fff}
+#toast.bad{background:var(--bad);color:#fff}
+#toast.warn{background:#2d2410;color:#ffe082;border:1px solid #f4c95d}
 
 /* Panel deslizable de biografía */
 #bio{
   position:fixed;left:0;right:0;bottom:0;z-index:25;
   max-width:720px;margin:0 auto;
-  background:var(--card-solid);border-top:2px solid var(--ok);
-  border-radius:22px 22px 0 0;box-shadow:0 -10px 36px rgba(0,0,0,.6);
-  padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));
+  background:var(--card);border-top:3px solid var(--ok);
+  border-radius:22px 22px 0 0;box-shadow:0 -10px 34px rgba(26,33,56,.2);
+  padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));
   animation:slideUp .22s ease-out;
 }
-#bio.revealed{border-top-color:var(--warn)}
-.sheet-handle{width:40px;height:4px;border-radius:99px;background:rgba(255,255,255,.22);margin:0 auto 10px}
+#bio.revealed{border-top-color:var(--gold)}
+.sheet-handle{width:38px;height:4px;border-radius:99px;background:#dcd3c2;margin:0 auto 10px}
 .bio-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-#bio h2{margin:0;font:700 1.25rem Georgia,"Times New Roman",serif;color:var(--gold-2)}
+#bio h2{margin:0;font:700 1.24rem Georgia,"Times New Roman",serif;color:var(--primary)}
 .role-tag{
   font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;
-  background:var(--ok-bg);color:var(--ok);border:1px solid rgba(61,220,132,.3);white-space:nowrap;
+  background:var(--ok-bg);color:var(--ok);border:1px solid #b6e5ca;white-space:nowrap;
 }
-#bio.revealed .role-tag{background:rgba(255,209,102,.15);color:var(--warn);border-color:rgba(255,209,102,.35)}
-#bio p{margin:0 0 14px;font-size:.93rem;line-height:1.5;color:#e7ebf5;max-height:26vh;overflow:auto}
+#bio.revealed .role-tag{background:var(--warn-bg);color:var(--warn);border-color:var(--gold-line)}
+#bio p{margin:0 0 14px;font-size:.93rem;line-height:1.5;color:#2c3347;max-height:26vh;overflow:auto}
 #bio button{width:100%;padding:13px;font-size:.94rem}
 
 /* Pantalla final */
-#end{display:flex;flex-direction:column;gap:12px;padding-bottom:8px}
 .end-card{
-  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  background:var(--card);border:1.5px solid var(--line);border-radius:18px;
   padding:18px 16px;text-align:center;box-shadow:var(--shadow);
 }
 .end-badge{
   display:inline-block;padding:4px 12px;border-radius:999px;
-  background:rgba(244,201,93,.15);color:var(--gold-2);
-  font-size:.76rem;font-weight:700;letter-spacing:.4px;margin-bottom:6px;
+  background:var(--gold-soft);color:var(--warn);border:1px solid var(--gold-line);
+  font-size:.75rem;font-weight:700;letter-spacing:.4px;margin-bottom:6px;
 }
-.end-score{font:700 2.1rem/1.1 Georgia,"Times New Roman",serif;color:#fff;margin:4px 0}
+.end-score{font:700 2.2rem/1.1 Georgia,"Times New Roman",serif;color:var(--primary);margin:4px 0}
 .end-sub{color:var(--mut);font-size:.9rem;margin:4px 0 10px}
 .emoji-bar{font-size:1.05rem;letter-spacing:2px;margin:10px 0;word-break:break-all}
 .name-form{display:flex;gap:8px;margin-top:14px}
 .name-form input{
   flex:1;min-width:0;padding:12px 13px;border-radius:11px;
-  border:1.5px solid var(--line);background:rgba(7,13,29,.8);color:#fff;
+  border:1.5px solid var(--line);background:var(--bg);color:var(--fg);
   font:500 .95rem system-ui,sans-serif;
 }
-.name-form input::placeholder{color:#8e9ab8}
-.name-form input:focus{outline:2px solid var(--gold);border-color:transparent}
+.name-form input:focus{outline:2px solid var(--primary);border-color:transparent;background:#fff}
 .end-btns{display:flex;gap:8px;margin-top:12px}
 .end-btns button{flex:1;padding:12px}
 
-/* Ranking visual con podio */
+/* Ranking permanente abajo destacando Top 3 */
 .lb-card{
-  background:var(--card);border:1px solid var(--line);border-radius:18px;
-  padding:14px;box-shadow:var(--shadow);
+  background:var(--card);border:1.5px solid var(--line);border-radius:18px;
+  padding:15px 14px;box-shadow:var(--shadow);margin-top:4px;
 }
-.lb-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
-.lb-head h3{margin:0;font:700 1.05rem Georgia,"Times New Roman",serif;color:var(--gold-2)}
-.lb-tag{font-size:.72rem;color:var(--mut);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:999px}
+.lb-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.lb-head h2{margin:0;font:700 1.12rem Georgia,"Times New Roman",serif;color:var(--primary)}
+.lb-tag{
+  font-size:.72rem;font-weight:600;color:var(--mut);
+  background:var(--bg);border:1px solid var(--line);padding:3px 9px;border-radius:999px;
+}
+
+/* Podio Top 3 */
 .podium{
-  display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:6px;align-items:end;
-  margin-bottom:10px;
+  display:grid;grid-template-columns:1fr 1.16fr 1fr;gap:8px;align-items:end;
+  margin-bottom:12px;
 }
 .pod-col{
-  background:rgba(255,255,255,.06);border:1px solid var(--line-soft);
-  border-radius:12px;padding:10px 6px 8px;text-align:center;min-width:0;
+  border-radius:14px;padding:10px 6px 9px;text-align:center;min-width:0;
+  position:relative;border:1.5px solid var(--line);background:#faf8f3;
 }
 .pod-col.p1{
-  background:linear-gradient(180deg,rgba(244,201,93,.22),rgba(244,201,93,.06));
-  border-color:rgba(244,201,93,.5);padding-top:14px;
+  background:linear-gradient(180deg,#fff6d1 0%,#ffebb0 100%);
+  border-color:#e2ad2e;padding:15px 6px 12px;
+  box-shadow:0 8px 20px rgba(217,154,30,.22);
 }
-.pod-col.me{outline:2px solid var(--ok)}
-.pod-medal{font-size:1.3rem;line-height:1}
-.pod-name{font-weight:700;font-size:.82rem;margin:4px 0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pod-score{font-weight:800;font-size:.84rem;color:var(--ok)}
-.pod-time{font-size:.72rem;color:var(--mut)}
+.pod-col.p2{
+  background:linear-gradient(180deg,#f5f7fb 0%,#e7ecf5 100%);
+  border-color:#c4cedf;padding-top:12px;
+}
+.pod-col.p3{
+  background:linear-gradient(180deg,#fdf2e8 0%,#f7e1ce 100%);
+  border-color:#dfb088;padding-top:10px;
+}
+.pod-col.empty{opacity:.55;border-style:dashed;background:var(--bg);box-shadow:none}
+.pod-col.me{outline:2.5px solid var(--ok);outline-offset:1px}
+.pod-rank{
+  font-size:.66rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+  color:var(--mut);margin-bottom:2px;
+}
+.pod-col.p1 .pod-rank{color:#9a6700}
+.pod-medal{font-size:1.45rem;line-height:1}
+.pod-col.p1 .pod-medal{font-size:1.7rem}
+.pod-name{
+  font-weight:700;font-size:.84rem;color:var(--fg);margin:5px 0 2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.pod-col.p1 .pod-name{font-size:.9rem}
+.pod-score{font-weight:800;font-size:.88rem;color:var(--ok)}
+.pod-time{font-size:.73rem;color:var(--mut)}
 
 .lb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .lb-row{
   display:grid;grid-template-columns:28px 1fr auto auto;align-items:center;gap:8px;
-  padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.05);
-  border:1px solid rgba(255,255,255,.06);font-size:.88rem;
+  padding:9px 11px;border-radius:11px;background:var(--bg);
+  border:1px solid var(--line-soft);font-size:.88rem;
 }
 .lb-row.me{outline:2px solid var(--ok);background:var(--ok-bg)}
 .lb-pos{font-weight:800;text-align:center;color:var(--mut)}
 .lb-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lb-pts{font-weight:700;color:var(--ok)}
 .lb-time{font-size:.78rem;color:var(--mut);min-width:38px;text-align:right}
-.lb-empty{color:var(--mut);font-size:.88rem;text-align:center;padding:14px 4px;margin:0}
+.lb-empty{color:var(--mut);font-size:.88rem;text-align:center;padding:12px 4px;margin:0}
 
-/* Modales */
+/* Modal Historia */
 .modal-bg{
-  position:fixed;inset:0;z-index:40;background:rgba(4,8,20,.72);
+  position:fixed;inset:0;z-index:40;background:rgba(20,25,40,.52);
   display:flex;align-items:flex-end;justify-content:center;padding:10px;
-  backdrop-filter:blur(4px);
+  backdrop-filter:blur(3px);
 }
 @media(min-width:600px){.modal-bg{align-items:center}}
 .modal{
   width:100%;max-width:560px;max-height:85dvh;display:flex;flex-direction:column;
-  background:var(--card-solid);border:1.5px solid var(--line);border-radius:20px;
-  box-shadow:var(--shadow);overflow:hidden;animation:slideUp .2s ease-out;
+  background:var(--card);border:1.5px solid var(--line);border-radius:20px;
+  box-shadow:0 16px 40px rgba(0,0,0,.22);overflow:hidden;animation:slideUp .2s ease-out;
 }
 .modal-head{
   display:flex;align-items:center;justify-content:space-between;
   padding:14px 16px;border-bottom:1px solid var(--line-soft);
 }
-.modal-head h2{margin:0;font:700 1.15rem Georgia,"Times New Roman",serif;color:var(--gold-2)}
-.modal-body{padding:16px;overflow:auto;font:15px/1.65 Georgia,"Times New Roman",serif;color:#eef1f8}
+.modal-head h2{margin:0;font:700 1.15rem Georgia,"Times New Roman",serif;color:var(--primary)}
+.modal-body{padding:16px;overflow:auto;font:15px/1.65 Georgia,"Times New Roman",serif;color:#272e42}
 .modal-body p{margin:0 0 13px}
 .modal-body p:last-child{margin-bottom:0}
 
@@ -279,7 +286,7 @@ button.sm{padding:8px 11px;font-size:.78rem;border-radius:9px}
 @keyframes sh{25%{transform:translateX(-50%) translateX(-6px)}75%{transform:translateX(-50%) translateX(6px)}}
 .tap-dot{animation:pop .75s ease-out forwards}
 @keyframes pop{0%{r:14;opacity:.95}100%{r:52;opacity:0}}
-@media(prefers-reduced-motion:reduce){.shake,#bio,.modal,.tap-dot{animation:none}}
+@media(prefers-reduced-motion:reduce){.shake,#bio,.modal,.tap-dot,#stage.anim{animation:none;transition:none}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -295,7 +302,7 @@ button.sm{padding:8px 11px;font-size:.78rem;border-radius:9px}
     </div>
     <div class="top-actions">
       <button class="alt sm" id="btn-story" type="button">Historia</button>
-      <button class="alt sm" id="btn-rank" type="button">Ranking</button>
+      <button class="alt sm" id="btn-rank" type="button">🏆 Ranking</button>
     </div>
   </header>
 
@@ -325,23 +332,13 @@ button.sm{padding:8px 11px;font-size:.78rem;border-radius:9px}
     </div>
 
     <div class="view-wrap" id="vwrap">
-      <div id="view">
-        <div id="stage">
-          <img id="img" alt="Mural del pesebre con artistas" src="mural.jpg">
-          <svg id="ov" viewBox="0 0 2408 1520"></svg>
-        </div>
+      <div id="stage">
+        <img id="img" alt="Mural del pesebre con artistas" src="mural.jpg">
+        <svg id="ov" viewBox="0 0 2408 1520"></svg>
       </div>
       <div id="toast" role="status" aria-live="polite"></div>
     </div>
-
-    <div class="controls-bar">
-      <span class="tip-text" id="tip-text">Toca al artista en el mural · Usa zoom para ver las caras</span>
-      <div class="zoom-bar" aria-label="Control de zoom">
-        <button data-z="1" class="on" type="button">1×</button>
-        <button data-z="2" type="button">2×</button>
-        <button data-z="3" type="button">3×</button>
-      </div>
-    </div>
+    <div class="zoom-hint" id="zhint">Pellizca la imagen con dos dedos para hacer zoom</div>
   </div>
 
   <div id="end" hidden>
@@ -362,15 +359,16 @@ button.sm{padding:8px 11px;font-size:.78rem;border-radius:9px}
         <button id="again" type="button">Jugar otra vez</button>
       </div>
     </div>
-
-    <div class="lb-card">
-      <div class="lb-head">
-        <h3>🏆 Ranking</h3>
-        <span class="lb-tag" id="lb-mode-end"></span>
-      </div>
-      <div id="lb-end"></div>
-    </div>
   </div>
+
+  <!-- Ranking siempre visible abajo, destacando Top 3 -->
+  <section class="lb-card" id="ranking-section" aria-labelledby="lb-title">
+    <div class="lb-head">
+      <h2 id="lb-title">🏆 Ranking del mural</h2>
+      <span class="lb-tag" id="lb-mode">Cargando...</span>
+    </div>
+    <div id="lb-body"></div>
+  </section>
 </div>
 
 <!-- Ficha deslizable del artista -->
@@ -401,33 +399,12 @@ button.sm{padding:8px 11px;font-size:.78rem;border-radius:9px}
   </div>
 </div>
 
-<!-- Modal: Ranking -->
-<div class="modal-bg" id="rank-modal" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rank-title">
-    <div class="modal-head">
-      <h2 id="rank-title">🏆 Ranking del mural</h2>
-      <button class="alt sm" data-close="rank-modal" type="button">Cerrar</button>
-    </div>
-    <div class="modal-body" style="font-family:system-ui,sans-serif">
-      <div style="margin-bottom:10px"><span class="lb-tag" id="lb-mode-modal"></span></div>
-      <div id="lb-modal"></div>
-    </div>
-  </div>
-</div>
-
 <script>
 const W = 2408, H = 1520;
-
-// =========================================================================
-// RANKING EN JSON COMPARTIDO (para que todos los móviles compartan tabla):
-// Pega aquí la URL de tu JSON de Firebase Realtime Database, por ejemplo:
-// "https://tu-proyecto-default-rtdb.europe-west1.firebasedatabase.app/scores.json"
-// Si lo dejas vacío "", guarda en el dispositivo y carga ranking.json si existe en tu repo.
-// =========================================================================
-const RANKING_JSON_URL = "https://pintores-f1c3b-default-rtdb.europe-west1.firebasedatabase.app/";
+const RANKING_JSON_URL = "https://pintores-f1c3b-default-rtdb.europe-west1.firebasedatabase.app/scores.json";
 const LS_KEY = "pesebre_ranking_v2";
 
-// [nombre, papel, x, y, polígono, texto] (zonas originales intactas)
+// [nombre, papel, x, y, polígono, texto] (coordenadas originales intactas)
 const A = [
 ["Joan Miró","Rey",1851,617,[[1815,345],[1870,345],[1872,395],[1895,420],[1895,480],[1912,520],[1910,880],[1800,890],[1790,540],[1805,480],[1810,400]],"Pintor, escultor y ceramista catalán (1893-1983). Creó un mundo propio de estrellas, pájaros y colores primarios, a medio camino entre el surrealismo y el juego de un niño. Puedes ver su obra en la Fundació Joan Miró, en Montjuïc."],
 ["Berthe Morisot","Reina",1952,614,[[1915,348],[1970,348],[1975,385],[1990,420],[1985,480],[2010,520],[2005,870],[1905,880],[1895,520],[1900,420],[1915,385]],"Pintora francesa (1841-1895) y una de las fundadoras del impresionismo. Pintó escenas íntimas de la vida diaria con pinceladas rápidas y luminosas, y expuso con el grupo impresionista cuando casi ninguna mujer lo hacía."],
@@ -465,14 +442,162 @@ A.forEach(a => a.ar = ar(a[4]));
 
 let order = [], idx = 0, score = 0, tries = 0, locked = false, finished = false;
 let results = [], segStates = [], found = new Set(), elapsedSec = 0;
-let timerId = null, toastTimer = null, lastSavedId = null, curZoom = 1;
+let timerId = null, toastTimer = null, lastSavedId = null;
 
+/* ---------------- ZOOM DIRECTO CON LOS DEDOS (PINCH + PAN) ---------------- */
+const vwrap = $("vwrap"), stage = $("stage");
+let scale = 1, tx = 0, ty = 0;
+const MIN_SCALE = 1, MAX_SCALE = 4.5;
+
+function clampTransform() {
+  scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
+  if (scale <= 1.01) { scale = 1; tx = 0; ty = 0; return; }
+  const vw = vwrap.clientWidth, vh = vwrap.clientHeight;
+  const minX = vw - vw * scale, minY = vh - vh * scale;
+  tx = Math.min(0, Math.max(minX, tx));
+  ty = Math.min(0, Math.max(minY, ty));
+}
+
+function applyTransform(animate = false) {
+  clampTransform();
+  stage.classList.toggle("anim", animate);
+  stage.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+  vwrap.style.touchAction = scale > 1 ? "none" : "pan-y";
+  $("zhint").textContent = scale > 1
+    ? "Arrastra para moverte · Pellizca para alejar"
+    : "Pellizca la imagen con dos dedos para hacer zoom";
+}
+
+function centerOn(a) {
+  if (scale <= 1) return;
+  const vw = vwrap.clientWidth, vh = vwrap.clientHeight;
+  tx = vw / 2 - (a[2] / W) * vw * scale;
+  ty = vh / 2 - (a[3] / H) * vh * scale;
+  applyTransform(true);
+}
+
+// Estado táctil
+let pinch = null, pan = null, tapStart = null, tapMoved = false, wasPinch = false, lastTouchEnd = 0;
+
+vwrap.addEventListener("gesturestart", e => e.preventDefault());
+vwrap.addEventListener("gesturechange", e => e.preventDefault());
+
+vwrap.addEventListener("touchstart", e => {
+  stage.classList.remove("anim");
+  if (e.touches.length === 2) {
+    e.preventDefault();
+    wasPinch = true;
+    tapMoved = true;
+    pan = null;
+    const [t0, t1] = e.touches;
+    const r = vwrap.getBoundingClientRect();
+    const midX = (t0.clientX + t1.clientX) / 2 - r.left;
+    const midY = (t0.clientY + t1.clientY) / 2 - r.top;
+    pinch = {
+      dist: Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY) || 1,
+      scale,
+      imgX: (midX - tx) / scale,
+      imgY: (midY - ty) / scale
+    };
+  } else if (e.touches.length === 1) {
+    const t = e.touches[0];
+    tapStart = { x: t.clientX, y: t.clientY };
+    tapMoved = false;
+    wasPinch = false;
+    if (scale > 1) {
+      pan = { x: t.clientX, y: t.clientY, tx, ty };
+    } else {
+      pan = null;
+    }
+  }
+}, { passive: false });
+
+vwrap.addEventListener("touchmove", e => {
+  if (e.touches.length === 2 && pinch) {
+    e.preventDefault();
+    const [t0, t1] = e.touches;
+    const r = vwrap.getBoundingClientRect();
+    const dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY) || 1;
+    const midX = (t0.clientX + t1.clientX) / 2 - r.left;
+    const midY = (t0.clientY + t1.clientY) / 2 - r.top;
+    scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, pinch.scale * (dist / pinch.dist)));
+    tx = midX - pinch.imgX * scale;
+    ty = midY - pinch.imgY * scale;
+    applyTransform(false);
+  } else if (e.touches.length === 1) {
+    const t = e.touches[0];
+    if (tapStart && Math.hypot(t.clientX - tapStart.x, t.clientY - tapStart.y) > 10) {
+      tapMoved = true;
+    }
+    if (scale > 1 && pan) {
+      e.preventDefault();
+      tx = pan.tx + (t.clientX - pan.x);
+      ty = pan.ty + (t.clientY - pan.y);
+      applyTransform(false);
+    }
+  }
+}, { passive: false });
+
+vwrap.addEventListener("touchend", e => {
+  if (e.touches.length === 1 && wasPinch) {
+    // Al levantar un dedo tras pellizcar, reanclamos el pan sin disparar toque
+    pinch = null;
+    const t = e.touches[0];
+    pan = scale > 1 ? { x: t.clientX, y: t.clientY, tx, ty } : null;
+    return;
+  }
+  if (e.touches.length === 0) {
+    lastTouchEnd = Date.now();
+    pinch = null;
+    pan = null;
+    if (!wasPinch && !tapMoved && e.changedTouches.length) {
+      const t = e.changedTouches[0];
+      handleTap(t.clientX, t.clientY);
+    }
+    wasPinch = false;
+    tapStart = null;
+  }
+});
+
+// Soporte ordenador (pellizco en trackpad + clic + arrastrar con zoom)
+let mousePan = null, mouseMoved = false;
+vwrap.addEventListener("wheel", e => {
+  if (!e.ctrlKey) return;
+  e.preventDefault();
+  const r = vwrap.getBoundingClientRect();
+  const mx = e.clientX - r.left, my = e.clientY - r.top;
+  const imgX = (mx - tx) / scale, imgY = (my - ty) / scale;
+  const factor = Math.exp(-e.deltaY * 0.01);
+  scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale * factor));
+  tx = mx - imgX * scale;
+  ty = my - imgY * scale;
+  applyTransform(false);
+}, { passive: false });
+
+vwrap.addEventListener("mousedown", e => {
+  if (Date.now() - lastTouchEnd < 500) return;
+  mouseMoved = false;
+  if (scale > 1) mousePan = { x: e.clientX, y: e.clientY, tx, ty };
+});
+window.addEventListener("mousemove", e => {
+  if (!mousePan) return;
+  if (Math.hypot(e.clientX - mousePan.x, e.clientY - mousePan.y) > 6) mouseMoved = true;
+  tx = mousePan.tx + (e.clientX - mousePan.x);
+  ty = mousePan.ty + (e.clientY - mousePan.y);
+  applyTransform(false);
+});
+window.addEventListener("mouseup", () => { mousePan = null; });
+vwrap.addEventListener("click", e => {
+  if (Date.now() - lastTouchEnd < 500 || mouseMoved) return;
+  handleTap(e.clientX, e.clientY);
+});
+
+window.addEventListener("resize", () => applyTransform(false));
+
+/* ---------------- LÓGICA DEL JUEGO ---------------- */
 function fmtTime(sec) {
   const m = Math.floor(sec / 60), s = sec % 60;
   return `${m}:${String(s).padStart(2, "0")}`;
-}
-function isModalOpen() {
-  return !$("story-modal").hidden || !$("rank-modal").hidden;
 }
 
 function renderProgressStrip() {
@@ -484,16 +609,14 @@ function renderProgressStrip() {
 
 function renderDots() {
   let html = "";
-  for (let k = 0; k < 3; k++) {
-    html += `<span class="dot${k < tries ? " used" : ""}"></span>`;
-  }
+  for (let k = 0; k < 3; k++) html += `<span class="dot${k < tries ? " used" : ""}"></span>`;
   $("dots").innerHTML = html;
 }
 
 function startTimer() {
   clearInterval(timerId);
   timerId = setInterval(() => {
-    if (!locked && !finished && !isModalOpen()) {
+    if (!locked && !finished && $("story-modal").hidden) {
       elapsedSec++;
       $("timer").textContent = fmtTime(elapsedSec);
     }
@@ -517,52 +640,15 @@ function renderOverlay(activeArt, activeColor, missPt) {
   let html = "";
   found.forEach(k => {
     const a = A[k];
-    html += `<polygon points="${pts(a)}" fill="#3ddc84" fill-opacity=".12" stroke="#3ddc84" stroke-opacity=".55" stroke-width="5" stroke-linejoin="round"/>`;
+    html += `<polygon points="${pts(a)}" fill="#24b362" fill-opacity=".14" stroke="#24b362" stroke-opacity=".65" stroke-width="5" stroke-linejoin="round"/>`;
   });
   if (activeArt) {
     html += `<polygon points="${pts(activeArt)}" fill="${activeColor}" fill-opacity=".28" stroke="${activeColor}" stroke-width="10" stroke-linejoin="round"/>`;
   }
   if (missPt) {
-    html += `<circle class="tap-dot" cx="${missPt[0]}" cy="${missPt[1]}" r="18" fill="none" stroke="#ff6b6b" stroke-width="10"/>`;
+    html += `<circle class="tap-dot" cx="${missPt[0]}" cy="${missPt[1]}" r="18" fill="none" stroke="#ff5c5c" stroke-width="10"/>`;
   }
   $("ov").innerHTML = html;
-}
-
-function centerOn(a) {
-  if (curZoom <= 1) return;
-  const v = $("view"), st = $("stage");
-  const tx = (a[2] / W) * st.clientWidth;
-  const ty = (a[3] / H) * st.clientHeight;
-  v.scrollTo({
-    left: tx - v.clientWidth / 2,
-    top: ty - v.clientHeight * 0.4,
-    behavior: "smooth"
-  });
-}
-
-function setZoom(z) {
-  const v = $("view"), st = $("stage"), wrap = $("vwrap");
-  const vr = v.getBoundingClientRect(), sr = st.getBoundingClientRect();
-  const cx = sr.width ? Math.min(1, Math.max(0, (vr.left + vr.width / 2 - sr.left) / sr.width)) : 0.5;
-  const cy = sr.height ? Math.min(1, Math.max(0, (vr.top + vr.height / 2 - sr.top) / sr.height)) : 0.5;
-
-  curZoom = z;
-  document.querySelectorAll("[data-z]").forEach(b => b.classList.toggle("on", Number(b.dataset.z) === z));
-  wrap.classList.toggle("zoomed", z > 1);
-  st.style.width = (z * 100) + "%";
-  $("tip-text").textContent = z > 1
-    ? "Arrastra para moverte · Toca al personaje"
-    : "Toca al artista en el mural · Usa zoom para ver las caras";
-
-  requestAnimationFrame(() => {
-    if (z > 1) {
-      v.scrollLeft = cx * st.clientWidth - v.clientWidth / 2;
-      v.scrollTop = cy * st.clientHeight - v.clientHeight / 2;
-    } else {
-      v.scrollLeft = 0;
-      v.scrollTop = 0;
-    }
-  });
 }
 
 function start() {
@@ -576,15 +662,18 @@ function start() {
   finished = false;
   lastSavedId = null;
 
+  scale = 1; tx = 0; ty = 0;
+  applyTransform(false);
+
   $("timer").textContent = "0:00";
   $("end").hidden = true;
   $("game").hidden = false;
   $("save-form").hidden = false;
   $("save-note").hidden = true;
   $("save-btn").disabled = false;
-  setZoom(1);
   showRound();
   startTimer();
+  refreshLeaderboard();
 }
 
 function showRound() {
@@ -611,7 +700,7 @@ function reveal(a, ok) {
   else if (ok) { results.push("🟨"); segStates[idx] = "mid"; }
   else { results.push("⬜"); segStates[idx] = "miss"; }
   renderProgressStrip();
-  renderOverlay(a, ok ? "#3ddc84" : "#ffd166");
+  renderOverlay(a, ok ? "#24b362" : "#e5a920");
   centerOn(a);
 
   const bio = $("bio");
@@ -658,28 +747,6 @@ function handleTap(clientX, clientY) {
   }
 }
 
-/* Protección táctil: distingue toque de arrastrar / zoom */
-const ptrs = new Map();
-let multiTouch = false;
-$("stage").addEventListener("pointerdown", e => {
-  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  if (ptrs.size > 1) multiTouch = true;
-});
-$("stage").addEventListener("pointercancel", e => {
-  ptrs.delete(e.pointerId);
-  if (ptrs.size === 0) multiTouch = false;
-});
-$("stage").addEventListener("pointerup", e => {
-  const startPt = ptrs.get(e.pointerId);
-  ptrs.delete(e.pointerId);
-  const wasMulti = multiTouch;
-  if (ptrs.size === 0) multiTouch = false;
-  if (!startPt || wasMulti) return;
-  if (Math.hypot(e.clientX - startPt.x, e.clientY - startPt.y) <= 10) {
-    handleTap(e.clientX, e.clientY);
-  }
-});
-
 $("btn-hint").onclick = () => {
   const a = A[order[idx]];
   $("hint-box").textContent = "💡 Pista: hace de " + a[1].toLowerCase();
@@ -711,10 +778,11 @@ function finishGame() {
   $("emojis").textContent = results.join("");
 
   $("uname").value = localStorage.getItem("pesebre_last_user") || "";
-  refreshLeaderboards();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  refreshLeaderboard();
 }
 
-/* ---------------- LEADERBOARD (JSON online o ranking.json + local) ---------------- */
+/* ---------------- LEADERBOARD GLOBAL (Firebase JSON) ---------------- */
 function normalizeList(raw) {
   const arr = Array.isArray(raw) ? raw : (raw && typeof raw === "object" ? Object.values(raw) : []);
   const seen = new Set();
@@ -726,7 +794,7 @@ function normalizeList(raw) {
       seen.add(key);
       return true;
     })
-    .sort((a, b) => (b.score - a.score) || ((a.timeSec || 9999) - (b.timeSec || 9999)) || ((a.date || 0) - (b.date || 0)))
+    .sort((a, b) => (b.score - a.score) || ((a.timeSec ?? 9999) - (b.timeSec ?? 9999)) || ((a.date || 0) - (b.date || 0)))
     .slice(0, 30);
 }
 
@@ -736,7 +804,6 @@ function getLocalBoard() {
 }
 
 async function fetchLeaderboard() {
-  // 1) JSON online compartido (Firebase Realtime Database)
   if (RANKING_JSON_URL) {
     try {
       const res = await fetch(RANKING_JSON_URL, { cache: "no-store" });
@@ -745,13 +812,7 @@ async function fetchLeaderboard() {
       return { entries: normalizeList(data), mode: "Ranking global" };
     } catch {}
   }
-  // 2) Fallback: combina ranking.json del repo (si existe) + puntuaciones locales
-  let staticData = [];
-  try {
-    const res = await fetch("ranking.json", { cache: "no-store" });
-    if (res.ok) staticData = await res.json();
-  } catch {}
-  return { entries: normalizeList([...staticData, ...getLocalBoard()]), mode: "Ranking local" };
+  return { entries: getLocalBoard(), mode: "Ranking local" };
 }
 
 async function saveScoreEntry(name) {
@@ -771,59 +832,61 @@ async function saveScoreEntry(name) {
 
   if (RANKING_JSON_URL) {
     try {
-      await fetch(RANKING_JSON_URL, {
+      const res = await fetch(RANKING_JSON_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(entry)
       });
-    } catch {}
+      if (!res.ok) console.warn("Firebase save error:", res.status);
+    } catch (err) {
+      console.warn("Firebase save failed:", err);
+    }
   }
 }
 
 function renderBoard(container, entries) {
   container.innerHTML = "";
   if (!entries.length) {
-    container.innerHTML = `<p class="lb-empty">Todavía no hay puntuaciones. ¡Estrena el podio!</p>`;
+    container.innerHTML = `<p class="lb-empty">Todavía no hay puntuaciones. ¡Completa el mural y estrena el podio!</p>`;
     return;
   }
 
-  // Podio Top 3 (orden visual: 2º - 1º - 3º)
-  if (entries.length >= 2) {
-    const pod = document.createElement("div");
-    pod.className = "podium";
-    const slots = [
-      { idx: 1, medal: "🥈", cls: "p2" },
-      { idx: 0, medal: "🥇", cls: "p1" },
-      { idx: 2, medal: "🥉", cls: "p3" }
-    ];
-    slots.forEach(s => {
-      const e = entries[s.idx];
-      const col = document.createElement("div");
-      col.className = `pod-col ${s.cls}` + (e && e.id === lastSavedId ? " me" : "");
-      if (e) {
-        const m = document.createElement("div"); m.className = "pod-medal"; m.textContent = s.medal;
-        const n = document.createElement("div"); n.className = "pod-name"; n.textContent = e.name;
-        const sc = document.createElement("div"); sc.className = "pod-score"; sc.textContent = `${e.score}/${e.total || A.length}`;
-        const tm = document.createElement("div"); tm.className = "pod-time"; tm.textContent = fmtTime(e.timeSec || 0);
-        col.append(m, n, sc, tm);
-      } else {
-        col.innerHTML = `<div class="pod-medal">${s.medal}</div><div class="pod-name" style="color:var(--mut)">—</div>`;
-      }
-      pod.appendChild(col);
-    });
-    container.appendChild(pod);
-  }
+  // Podio Top 3 siempre destacado (2º - 1º - 3º)
+  const pod = document.createElement("div");
+  pod.className = "podium";
+  const slots = [
+    { idx: 1, medal: "🥈", label: "2.º", cls: "p2" },
+    { idx: 0, medal: "🥇", label: "1.º", cls: "p1" },
+    { idx: 2, medal: "🥉", label: "3.º", cls: "p3" }
+  ];
+  slots.forEach(s => {
+    const e = entries[s.idx];
+    const col = document.createElement("div");
+    col.className = `pod-col ${s.cls}` + (!e ? " empty" : "") + (e && e.id === lastSavedId ? " me" : "");
+    const rk = document.createElement("div"); rk.className = "pod-rank"; rk.textContent = s.label;
+    const m = document.createElement("div"); m.className = "pod-medal"; m.textContent = s.medal;
+    if (e) {
+      const n = document.createElement("div"); n.className = "pod-name"; n.textContent = e.name;
+      const sc = document.createElement("div"); sc.className = "pod-score"; sc.textContent = `${e.score}/${e.total || A.length}`;
+      const tm = document.createElement("div"); tm.className = "pod-time"; tm.textContent = fmtTime(e.timeSec || 0);
+      col.append(rk, m, n, sc, tm);
+    } else {
+      const n = document.createElement("div"); n.className = "pod-name"; n.style.color = "var(--mut)"; n.textContent = "Libre";
+      col.append(rk, m, n);
+    }
+    pod.appendChild(col);
+  });
+  container.appendChild(pod);
 
-  const startIdx = entries.length >= 2 ? 3 : 0;
-  const rest = entries.slice(startIdx, 20);
+  // Resto de clasificados (del 4.º al 20.º)
+  const rest = entries.slice(3, 20);
   if (rest.length) {
     const ol = document.createElement("ol");
     ol.className = "lb-list";
     rest.forEach((e, k) => {
-      const rank = startIdx + k + 1;
       const li = document.createElement("li");
       li.className = "lb-row" + (e.id && e.id === lastSavedId ? " me" : "");
-      const pos = document.createElement("span"); pos.className = "lb-pos"; pos.textContent = rank === 1 ? "🥇" : rank;
+      const pos = document.createElement("span"); pos.className = "lb-pos"; pos.textContent = k + 4;
       const nm = document.createElement("span"); nm.className = "lb-name"; nm.textContent = e.name;
       const sc = document.createElement("span"); sc.className = "lb-pts"; sc.textContent = `${e.score}/${e.total || A.length}`;
       const tm = document.createElement("span"); tm.className = "lb-time"; tm.textContent = fmtTime(e.timeSec || 0);
@@ -834,12 +897,10 @@ function renderBoard(container, entries) {
   }
 }
 
-async function refreshLeaderboards() {
+async function refreshLeaderboard() {
   const { entries, mode } = await fetchLeaderboard();
-  $("lb-mode-end").textContent = mode;
-  $("lb-mode-modal").textContent = mode;
-  renderBoard($("lb-end"), entries);
-  renderBoard($("lb-modal"), entries);
+  $("lb-mode").textContent = mode;
+  renderBoard($("lb-body"), entries);
 }
 
 $("save-form").addEventListener("submit", async e => {
@@ -851,7 +912,8 @@ $("save-form").addEventListener("submit", async e => {
   $("save-form").hidden = true;
   $("save-note").textContent = `¡Guardado en el ranking como ${name}!`;
   $("save-note").hidden = false;
-  await refreshLeaderboards();
+  await refreshLeaderboard();
+  $("ranking-section").scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
 
 $("share-btn").onclick = async () => {
@@ -867,13 +929,13 @@ $("share-btn").onclick = async () => {
 };
 
 $("again").onclick = start;
-document.querySelectorAll("[data-z]").forEach(b => b.onclick = () => setZoom(Number(b.dataset.z)));
 $("btn-story").onclick = () => { $("story-modal").hidden = false; };
-$("btn-rank").onclick = () => { $("rank-modal").hidden = false; refreshLeaderboards(); };
+$("btn-rank").onclick = () => {
+  refreshLeaderboard();
+  $("ranking-section").scrollIntoView({ behavior: "smooth", block: "start" });
+};
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => { $(b.dataset.close).hidden = true; });
-document.querySelectorAll(".modal-bg").forEach(bg => {
-  bg.addEventListener("click", e => { if (e.target === bg) bg.hidden = true; });
-});
+$("story-modal").addEventListener("click", e => { if (e.target === $("story-modal")) $("story-modal").hidden = true; });
 
 start();
 </script>
