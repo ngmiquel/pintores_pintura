@@ -3,191 +3,282 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1020" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0b132b">
 <title>Busca al artista en el pesebre</title>
 <style>
 :root{
-  --bg:#f4efe6;--fg:#1d1b2b;--card:#fffdf8;--line:#dcd3c2;--mut:#6a6577;
-  --ok:#247a48;--okbg:#e7f6ed;--bad:#b3362b;--warn:#b57c10;
-  --btn:#1f2a5a;--btnfg:#fff;--gold:#d4a017;
-  --shadow:0 6px 24px rgba(20,18,35,.14);
-}
-@media(prefers-color-scheme:dark){
-  :root{
-    --bg:#0e1020;--fg:#f2ede2;--card:#191c33;--line:#2e3355;--mut:#a7a3b9;
-    --ok:#4cd084;--okbg:#163327;--bad:#ff7d70;--warn:#f0c75e;
-    --btn:#f0c75e;--btnfg:#171726;--gold:#f0c75e;
-    --shadow:0 8px 28px rgba(0,0,0,.45);
-  }
+  --bg1:#091126;--bg2:#132042;
+  --card:rgba(19,30,61,.88);--card-solid:#142042;
+  --line:rgba(244,201,93,.24);--line-soft:rgba(255,255,255,.1);
+  --fg:#f8f4ea;--mut:#b5bfd6;
+  --gold:#f4c95d;--gold-2:#ffd97d;--gold-fg:#151829;
+  --ok:#3ddc84;--ok-bg:rgba(61,220,132,.16);
+  --bad:#ff6b6b;--warn:#ffd166;
+  --shadow:0 12px 32px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-
-/* Estructura principal a pantalla completa para móvil */
-.app{
-  display:flex;flex-direction:column;height:100%;max-width:720px;margin:0 auto;
-  padding:calc(8px + env(safe-area-inset-top,0px)) 10px calc(8px + env(safe-area-inset-bottom,0px));
-  gap:8px;
+html,body{
+  margin:0;min-height:100dvh;color:var(--fg);
+  font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:
+    radial-gradient(1.5px 1.5px at 14% 12%,rgba(255,235,170,.75),transparent),
+    radial-gradient(1.5px 1.5px at 82% 8%,rgba(255,235,170,.65),transparent),
+    radial-gradient(2px 2px at 66% 24%,rgba(255,255,255,.5),transparent),
+    radial-gradient(1px 1px at 28% 36%,rgba(255,235,170,.55),transparent),
+    radial-gradient(1.5px 1.5px at 90% 42%,rgba(255,255,255,.45),transparent),
+    radial-gradient(1.5px 1.5px at 8% 72%,rgba(255,235,170,.45),transparent),
+    radial-gradient(2px 2px at 78% 82%,rgba(255,235,170,.5),transparent),
+    linear-gradient(165deg,var(--bg1) 0%,var(--bg2) 55%,#0a1228 100%);
+  background-attachment:fixed;
 }
 
-/* Cabecera compacta */
-header{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:0 0 auto}
-header h1{margin:0;font:700 1.05rem/1.15 Georgia,"Times New Roman",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app{
+  display:flex;flex-direction:column;min-height:100dvh;max-width:720px;margin:0 auto;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(14px + env(safe-area-inset-bottom,0px));
+  gap:10px;
+}
+
+/* Cabecera festiva */
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand-star{
+  width:30px;height:30px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,#ffd97d,#d99a1e);color:#14182b;
+  display:grid;place-items:center;font-size:1rem;
+  box-shadow:0 4px 14px rgba(244,201,93,.35);
+}
+header h1{
+  margin:0;font:700 1.08rem/1.15 Georgia,"Times New Roman",serif;
+  color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand small{display:block;font-size:.7rem;color:var(--gold);letter-spacing:.3px}
 .top-actions{display:flex;gap:6px;flex:0 0 auto}
 
 /* Botones */
 button{
-  font:600 .88rem/1 system-ui,sans-serif;border:0;border-radius:10px;
-  padding:10px 14px;background:var(--btn);color:var(--btnfg);cursor:pointer;
+  font:600 .86rem/1 system-ui,sans-serif;border:0;border-radius:11px;
+  padding:10px 14px;cursor:pointer;
+  background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--gold-fg);
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  box-shadow:0 4px 14px rgba(244,201,93,.22);
   transition:transform .1s,opacity .15s;touch-action:manipulation;
 }
-button:active{transform:scale(.97)}
+button:active{transform:scale(.96)}
 button:disabled{opacity:.5;cursor:not-allowed}
-button.alt{background:var(--card);color:var(--fg);border:1.5px solid var(--line)}
-button.sm{padding:7px 10px;font-size:.8rem;border-radius:8px}
-button.on{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
+button.alt{
+  background:rgba(255,255,255,.07);color:var(--fg);
+  border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(6px);
+}
+button.sm{padding:8px 11px;font-size:.78rem;border-radius:9px}
 
-/* Panel objetivo compacto */
-#game{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;gap:8px}
+/* Barra de progreso de 17 pasos */
+.progress-strip{
+  display:grid;grid-template-columns:repeat(17,1fr);gap:3px;
+  padding:0 2px;
+}
+.seg{
+  height:5px;border-radius:99px;background:rgba(255,255,255,.14);
+  transition:background .25s,transform .25s;
+}
+.seg.cur{background:var(--gold);transform:scaleY(1.35)}
+.seg.ok{background:var(--ok)}
+.seg.mid{background:var(--warn)}
+.seg.miss{background:rgba(255,255,255,.38)}
+
+/* Tarjeta objetivo */
+#game{display:flex;flex-direction:column;flex:1 1 auto;gap:10px}
 .target-card{
-  background:var(--card);border:1.5px solid var(--line);border-radius:12px;
-  padding:8px 12px;flex:0 0 auto;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:11px 14px;box-shadow:var(--shadow);backdrop-filter:blur(10px);
 }
 .meta-row{
   display:flex;justify-content:space-between;align-items:center;
-  font-size:.78rem;color:var(--mut);margin-bottom:4px;
+  font-size:.76rem;color:var(--mut);margin-bottom:6px;
 }
-.meta-pills{display:flex;gap:8px;align-items:center}
-.target-main{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.target-who small{display:block;font-size:.75rem;color:var(--mut)}
-.target-who b{font:700 1.3rem/1.15 Georgia,"Times New Roman",serif;display:block}
-#hint-box{font-size:.82rem;color:var(--warn);font-weight:600;margin-top:2px}
+.pills{display:flex;gap:6px;align-items:center}
+.pill{
+  padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.07);
+  border:1px solid var(--line-soft);font-weight:600;color:var(--fg);
+}
+.pill.ok{color:var(--ok);background:var(--ok-bg);border-color:rgba(61,220,132,.3)}
+.target-main{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.target-who{min-width:0}
+.target-who small{display:block;font-size:.74rem;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+.target-who b{
+  font:700 1.42rem/1.15 Georgia,"Times New Roman",serif;
+  color:var(--gold-2);display:block;margin-top:2px;
+}
+.tries-row{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:.76rem;color:var(--mut)}
+.dots{display:inline-flex;gap:4px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);transition:opacity .2s,transform .2s}
+.dot.used{background:var(--bad);opacity:.3;transform:scale(.8)}
+#hint-box{
+  display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;
+  font-size:.8rem;font-weight:600;color:var(--gold-2);
+  background:rgba(244,201,93,.14);border:1px solid rgba(244,201,93,.35);
+}
 
-/* Visor del mural: ocupa todo el alto restante */
+/* Visor del mural: sin franjas negras en 1x, se expande al hacer zoom */
 .view-wrap{
-  position:relative;flex:1 1 auto;min-height:0;
-  border-radius:12px;border:1.5px solid var(--line);background:#0a0a0f;overflow:hidden;
+  position:relative;border-radius:16px;overflow:hidden;
+  border:1.5px solid var(--line);
+  background:#070d1d;
+  box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.05) inset;
+  transition:height .2s ease;
+}
+.view-wrap.zoomed{
+  height:56dvh;min-height:300px;max-height:66dvh;
 }
 #view{
-  width:100%;height:100%;overflow:auto;display:flex;
+  width:100%;height:100%;overflow:hidden;
   -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
 }
-#stage{position:relative;flex:0 0 auto;width:100%;margin:auto;line-height:0;user-select:none}
+.view-wrap.zoomed #view{overflow:auto}
+#stage{position:relative;width:100%;line-height:0;user-select:none}
 #stage img{width:100%;height:auto;display:block;pointer-events:none;-webkit-user-drag:none}
 #stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
-/* Toast flotante de feedback sobre el mural (evita saltos de pantalla) */
+/* Toast de feedback */
 #toast{
-  position:absolute;left:50%;bottom:54px;transform:translateX(-50%);
-  max-width:92%;padding:8px 14px;border-radius:999px;
-  font-size:.86rem;font-weight:600;text-align:center;
+  position:absolute;left:50%;bottom:12px;transform:translateX(-50%);
+  max-width:92%;padding:9px 15px;border-radius:999px;
+  font-size:.85rem;font-weight:600;text-align:center;
   box-shadow:var(--shadow);pointer-events:none;z-index:5;
   opacity:0;transition:opacity .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 #toast.show{opacity:1}
-#toast.ok{background:var(--ok);color:#fff}
-#toast.bad{background:var(--bad);color:#fff}
-#toast.warn{background:#2d2614;color:#ffd24a;border:1px solid #ffd24a}
+#toast.ok{background:#1d8a4e;color:#fff}
+#toast.bad{background:#c93838;color:#fff}
+#toast.warn{background:#2a2210;color:#ffd97d;border:1px solid #ffd97d}
 
-/* Controles de zoom flotantes */
-.zoom-bar{
-  position:absolute;right:8px;bottom:8px;z-index:4;
-  display:flex;gap:4px;background:rgba(15,17,30,.72);backdrop-filter:blur(6px);
-  padding:4px;border-radius:10px;border:1px solid rgba(255,255,255,.15);
+/* Barra inferior de controles del mural (fuera de la imagen para no tapar ovejas/personajes) */
+.controls-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--card);border:1px solid var(--line-soft);border-radius:13px;
+  padding:7px 10px;
 }
+.tip-text{font-size:.76rem;color:var(--mut);line-height:1.25}
+.zoom-bar{display:flex;gap:4px;flex:0 0 auto}
 .zoom-bar button{
-  padding:6px 10px;font-size:.8rem;border-radius:7px;border:0;
-  background:transparent;color:#fff;
+  padding:7px 11px;font-size:.78rem;border-radius:8px;
+  background:rgba(255,255,255,.07);color:var(--fg);border:1px solid var(--line-soft);box-shadow:none;
 }
-.zoom-bar button.on{background:#f0c75e;color:#171726}
+.zoom-bar button.on{
+  background:linear-gradient(135deg,var(--gold-2),var(--gold));
+  color:var(--gold-fg);border-color:transparent;
+}
 
-/* Panel inferior deslizable para biografía (deja ver el mural arriba) */
+/* Panel deslizable de biografía */
 #bio{
-  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  position:fixed;left:0;right:0;bottom:0;z-index:25;
   max-width:720px;margin:0 auto;
-  background:var(--card);border-top:2px solid var(--ok);
-  border-radius:18px 18px 0 0;box-shadow:var(--shadow);
-  padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));
+  background:var(--card-solid);border-top:2px solid var(--ok);
+  border-radius:22px 22px 0 0;box-shadow:0 -10px 36px rgba(0,0,0,.6);
+  padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));
   animation:slideUp .22s ease-out;
 }
 #bio.revealed{border-top-color:var(--warn)}
-.bio-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
-#bio h2{margin:0;font:700 1.2rem Georgia,"Times New Roman",serif}
+.sheet-handle{width:40px;height:4px;border-radius:99px;background:rgba(255,255,255,.22);margin:0 auto 10px}
+.bio-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#bio h2{margin:0;font:700 1.25rem Georgia,"Times New Roman",serif;color:var(--gold-2)}
 .role-tag{
-  font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:999px;
-  background:var(--okbg);color:var(--ok);white-space:nowrap;
+  font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;
+  background:var(--ok-bg);color:var(--ok);border:1px solid rgba(61,220,132,.3);white-space:nowrap;
 }
-#bio p{margin:0 0 12px;font-size:.92rem;line-height:1.45;max-height:24vh;overflow:auto}
-#bio button{width:100%;padding:12px}
+#bio.revealed .role-tag{background:rgba(255,209,102,.15);color:var(--warn);border-color:rgba(255,209,102,.35)}
+#bio p{margin:0 0 14px;font-size:.93rem;line-height:1.5;color:#e7ebf5;max-height:26vh;overflow:auto}
+#bio button{width:100%;padding:13px;font-size:.94rem}
 
 /* Pantalla final */
-#end{
-  flex:1 1 auto;overflow:auto;padding:8px 2px;display:flex;flex-direction:column;gap:12px;
-}
+#end{display:flex;flex-direction:column;gap:12px;padding-bottom:8px}
 .end-card{
-  background:var(--card);border:1.5px solid var(--line);border-radius:14px;
-  padding:16px;text-align:center;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:18px 16px;text-align:center;box-shadow:var(--shadow);
 }
-.end-score{font:700 2rem/1.1 Georgia,"Times New Roman",serif;margin:4px 0}
-.end-sub{color:var(--mut);font-size:.9rem;margin:0 0 10px}
-.emoji-bar{font-size:1.05rem;letter-spacing:2px;margin:8px 0;word-break:break-all}
-.name-form{display:flex;gap:8px;margin-top:12px}
+.end-badge{
+  display:inline-block;padding:4px 12px;border-radius:999px;
+  background:rgba(244,201,93,.15);color:var(--gold-2);
+  font-size:.76rem;font-weight:700;letter-spacing:.4px;margin-bottom:6px;
+}
+.end-score{font:700 2.1rem/1.1 Georgia,"Times New Roman",serif;color:#fff;margin:4px 0}
+.end-sub{color:var(--mut);font-size:.9rem;margin:4px 0 10px}
+.emoji-bar{font-size:1.05rem;letter-spacing:2px;margin:10px 0;word-break:break-all}
+.name-form{display:flex;gap:8px;margin-top:14px}
 .name-form input{
-  flex:1;min-width:0;padding:11px 12px;border-radius:10px;
-  border:1.5px solid var(--line);background:var(--bg);color:var(--fg);
+  flex:1;min-width:0;padding:12px 13px;border-radius:11px;
+  border:1.5px solid var(--line);background:rgba(7,13,29,.8);color:#fff;
   font:500 .95rem system-ui,sans-serif;
 }
-.name-form input:focus{outline:2px solid var(--btn);border-color:transparent}
-.end-btns{display:flex;gap:8px;margin-top:10px}
-.end-btns button{flex:1;padding:11px}
+.name-form input::placeholder{color:#8e9ab8}
+.name-form input:focus{outline:2px solid var(--gold);border-color:transparent}
+.end-btns{display:flex;gap:8px;margin-top:12px}
+.end-btns button{flex:1;padding:12px}
 
-/* Ranking / Leaderboard */
+/* Ranking visual con podio */
 .lb-card{
-  background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:14px;box-shadow:var(--shadow);
 }
-.lb-card h3{margin:0 0 8px;font:700 1rem Georgia,"Times New Roman",serif;display:flex;justify-content:space-between;align-items:center}
+.lb-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.lb-head h3{margin:0;font:700 1.05rem Georgia,"Times New Roman",serif;color:var(--gold-2)}
+.lb-tag{font-size:.72rem;color:var(--mut);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:999px}
+.podium{
+  display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:6px;align-items:end;
+  margin-bottom:10px;
+}
+.pod-col{
+  background:rgba(255,255,255,.06);border:1px solid var(--line-soft);
+  border-radius:12px;padding:10px 6px 8px;text-align:center;min-width:0;
+}
+.pod-col.p1{
+  background:linear-gradient(180deg,rgba(244,201,93,.22),rgba(244,201,93,.06));
+  border-color:rgba(244,201,93,.5);padding-top:14px;
+}
+.pod-col.me{outline:2px solid var(--ok)}
+.pod-medal{font-size:1.3rem;line-height:1}
+.pod-name{font-weight:700;font-size:.82rem;margin:4px 0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod-score{font-weight:800;font-size:.84rem;color:var(--ok)}
+.pod-time{font-size:.72rem;color:var(--mut)}
+
 .lb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .lb-row{
   display:grid;grid-template-columns:28px 1fr auto auto;align-items:center;gap:8px;
-  padding:8px 10px;border-radius:10px;background:var(--bg);font-size:.88rem;
+  padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.06);font-size:.88rem;
 }
-.lb-row.me{outline:2px solid var(--ok);background:var(--okbg)}
+.lb-row.me{outline:2px solid var(--ok);background:var(--ok-bg)}
 .lb-pos{font-weight:800;text-align:center;color:var(--mut)}
-.lb-row:nth-child(1) .lb-pos{color:var(--gold)}
 .lb-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lb-pts{font-weight:700;color:var(--ok)}
-.lb-time{font-size:.8rem;color:var(--mut);min-width:38px;text-align:right}
+.lb-time{font-size:.78rem;color:var(--mut);min-width:38px;text-align:right}
 .lb-empty{color:var(--mut);font-size:.88rem;text-align:center;padding:14px 4px;margin:0}
 
-/* Modales (Historia y Ranking) */
+/* Modales */
 .modal-bg{
-  position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.58);
+  position:fixed;inset:0;z-index:40;background:rgba(4,8,20,.72);
   display:flex;align-items:flex-end;justify-content:center;padding:10px;
-  backdrop-filter:blur(2px);
+  backdrop-filter:blur(4px);
 }
 @media(min-width:600px){.modal-bg{align-items:center}}
 .modal{
   width:100%;max-width:560px;max-height:85dvh;display:flex;flex-direction:column;
-  background:var(--card);border:1.5px solid var(--line);border-radius:18px;
+  background:var(--card-solid);border:1.5px solid var(--line);border-radius:20px;
   box-shadow:var(--shadow);overflow:hidden;animation:slideUp .2s ease-out;
 }
 .modal-head{
   display:flex;align-items:center;justify-content:space-between;
-  padding:14px 16px;border-bottom:1px solid var(--line);
+  padding:14px 16px;border-bottom:1px solid var(--line-soft);
 }
-.modal-head h2{margin:0;font:700 1.15rem Georgia,"Times New Roman",serif}
-.modal-body{padding:16px;overflow:auto;font:15px/1.6 Georgia,"Times New Roman",serif}
-.modal-body p{margin:0 0 12px}
+.modal-head h2{margin:0;font:700 1.15rem Georgia,"Times New Roman",serif;color:var(--gold-2)}
+.modal-body{padding:16px;overflow:auto;font:15px/1.65 Georgia,"Times New Roman",serif;color:#eef1f8}
+.modal-body p{margin:0 0 13px}
 .modal-body p:last-child{margin-bottom:0}
 
-/* Animaciones */
 @keyframes slideUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 .shake{animation:sh .35s}
 @keyframes sh{25%{transform:translateX(-50%) translateX(-6px)}75%{transform:translateX(-50%) translateX(6px)}}
 .tap-dot{animation:pop .75s ease-out forwards}
-@keyframes pop{0%{r:14;opacity:.95}100%{r:46;opacity:0}}
+@keyframes pop{0%{r:14;opacity:.95}100%{r:52;opacity:0}}
 @media(prefers-reduced-motion:reduce){.shake,#bio,.modal,.tap-dot{animation:none}}
 [hidden]{display:none!important}
 </style>
@@ -195,7 +286,13 @@ button.on{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
 <body>
 <div class="app">
   <header>
-    <h1>Busca al artista</h1>
+    <div class="brand">
+      <div class="brand-star" aria-hidden="true">✦</div>
+      <div>
+        <h1>El pesebre del arte</h1>
+        <small>Busca a los 17 artistas</small>
+      </div>
+    </div>
     <div class="top-actions">
       <button class="alt sm" id="btn-story" type="button">Historia</button>
       <button class="alt sm" id="btn-rank" type="button">Ranking</button>
@@ -203,34 +300,42 @@ button.on{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
   </header>
 
   <div id="game">
+    <div class="progress-strip" id="pstrip" aria-hidden="true"></div>
+
     <div class="target-card">
       <div class="meta-row">
         <span id="prog">Artista 1 de 17</span>
-        <div class="meta-pills">
-          <span id="score">Aciertos: 0</span>
-          <span id="timer">0:00</span>
+        <div class="pills">
+          <span class="pill ok" id="score">✓ 0</span>
+          <span class="pill" id="timer">0:00</span>
         </div>
       </div>
       <div class="target-main">
         <div class="target-who">
-          <small>Toca en el mural a</small>
+          <small>Encuentra en el mural a</small>
           <b id="name"></b>
+          <div class="tries-row">
+            <span>Intentos:</span>
+            <span class="dots" id="dots"></span>
+          </div>
           <div id="hint-box" hidden></div>
         </div>
-        <button class="alt sm" id="btn-hint" type="button">Pista</button>
+        <button class="alt sm" id="btn-hint" type="button">💡 Pista</button>
       </div>
     </div>
 
-    <div class="view-wrap">
+    <div class="view-wrap" id="vwrap">
       <div id="view">
         <div id="stage">
-          <!-- Opción A (recomendada en GitHub Pages): sube la foto como mural.jpg junto a index.html -->
-          <!-- Opción B (archivo único): pega aquí tu src="data:image/jpeg;base64,..." original -->
           <img id="img" alt="Mural del pesebre con artistas" src="mural.jpg">
           <svg id="ov" viewBox="0 0 2408 1520"></svg>
         </div>
       </div>
       <div id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="controls-bar">
+      <span class="tip-text" id="tip-text">Toca al artista en el mural · Usa zoom para ver las caras</span>
       <div class="zoom-bar" aria-label="Control de zoom">
         <button data-z="1" class="on" type="button">1×</button>
         <button data-z="2" type="button">2×</button>
@@ -241,16 +346,16 @@ button.on{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
 
   <div id="end" hidden>
     <div class="end-card">
-      <small style="color:var(--mut)">¡Partida completada!</small>
+      <span class="end-badge">✦ MURAL COMPLETADO ✦</span>
       <div class="end-score" id="fin"></div>
       <p class="end-sub" id="finp"></p>
       <div class="emoji-bar" id="emojis"></div>
 
       <form class="name-form" id="save-form">
-        <input id="uname" type="text" maxlength="18" placeholder="Tu nombre o apodo..." autocomplete="nickname" required>
+        <input id="uname" type="text" maxlength="18" placeholder="Tu nombre para el ranking..." autocomplete="nickname" required>
         <button id="save-btn" type="submit">Guardar</button>
       </form>
-      <div id="save-note" style="font-size:.82rem;color:var(--ok);margin-top:6px" hidden></div>
+      <div id="save-note" style="font-size:.84rem;color:var(--ok);margin-top:8px;font-weight:600" hidden></div>
 
       <div class="end-btns">
         <button class="alt" id="share-btn" type="button">Compartir</button>
@@ -259,27 +364,31 @@ button.on{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
     </div>
 
     <div class="lb-card">
-      <h3>Ranking <small id="lb-mode-end" style="font:500 .74rem system-ui,sans-serif;color:var(--mut)"></small></h3>
-      <ol class="lb-list" id="lb-end"></ol>
+      <div class="lb-head">
+        <h3>🏆 Ranking</h3>
+        <span class="lb-tag" id="lb-mode-end"></span>
+      </div>
+      <div id="lb-end"></div>
     </div>
   </div>
 </div>
 
 <!-- Ficha deslizable del artista -->
 <div id="bio" hidden>
+  <div class="sheet-handle"></div>
   <div class="bio-head">
     <h2 id="bn"></h2>
     <span class="role-tag" id="br"></span>
   </div>
   <p id="bt"></p>
-  <button id="next" type="button">Siguiente</button>
+  <button id="next" type="button">Siguiente artista</button>
 </div>
 
 <!-- Modal: Historia de la obra -->
 <div class="modal-bg" id="story-modal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="story-title">
     <div class="modal-head">
-      <h2 id="story-title">Historia de la obra</h2>
+      <h2 id="story-title">✦ Historia de la obra</h2>
       <button class="alt sm" data-close="story-modal" type="button">Cerrar</button>
     </div>
     <div class="modal-body">
@@ -296,12 +405,12 @@ button.on{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
 <div class="modal-bg" id="rank-modal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rank-title">
     <div class="modal-head">
-      <h2 id="rank-title">Ranking del mural</h2>
+      <h2 id="rank-title">🏆 Ranking del mural</h2>
       <button class="alt sm" data-close="rank-modal" type="button">Cerrar</button>
     </div>
     <div class="modal-body" style="font-family:system-ui,sans-serif">
-      <p id="lb-mode-modal" style="font-size:.8rem;color:var(--mut);margin-top:0"></p>
-      <ol class="lb-list" id="lb-modal"></ol>
+      <div style="margin-bottom:10px"><span class="lb-tag" id="lb-mode-modal"></span></div>
+      <div id="lb-modal"></div>
     </div>
   </div>
 </div>
@@ -309,13 +418,16 @@ button.on{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
 <script>
 const W = 2408, H = 1520;
 
-// OPCIONAL (para ranking compartido entre todos los móviles del pasillo):
-// Pega aquí la URL de tu Firebase Realtime Database (ej: "https://mi-pesebre-default-rtdb.europe-west1.firebasedatabase.app")
-// Si lo dejas vacío "", el ranking funciona en local en cada dispositivo.
-const FIREBASE_DB_URL = "";
-const LS_KEY = "pesebre_ranking_v1";
+// =========================================================================
+// RANKING EN JSON COMPARTIDO (para que todos los móviles compartan tabla):
+// Pega aquí la URL de tu JSON de Firebase Realtime Database, por ejemplo:
+// "https://tu-proyecto-default-rtdb.europe-west1.firebasedatabase.app/scores.json"
+// Si lo dejas vacío "", guarda en el dispositivo y carga ranking.json si existe en tu repo.
+// =========================================================================
+const RANKING_JSON_URL = "https://pintores-f1c3b-default-rtdb.europe-west1.firebasedatabase.app/";
+const LS_KEY = "pesebre_ranking_v2";
 
-// [nombre, papel, x, y, polígono, texto] (coordenadas intactas sobre 2408×1520)
+// [nombre, papel, x, y, polígono, texto] (zonas originales intactas)
 const A = [
 ["Joan Miró","Rey",1851,617,[[1815,345],[1870,345],[1872,395],[1895,420],[1895,480],[1912,520],[1910,880],[1800,890],[1790,540],[1805,480],[1810,400]],"Pintor, escultor y ceramista catalán (1893-1983). Creó un mundo propio de estrellas, pájaros y colores primarios, a medio camino entre el surrealismo y el juego de un niño. Puedes ver su obra en la Fundació Joan Miró, en Montjuïc."],
 ["Berthe Morisot","Reina",1952,614,[[1915,348],[1970,348],[1975,385],[1990,420],[1985,480],[2010,520],[2005,870],[1905,880],[1895,520],[1900,420],[1915,385]],"Pintora francesa (1841-1895) y una de las fundadoras del impresionismo. Pintó escenas íntimas de la vida diaria con pinceladas rápidas y luminosas, y expuso con el grupo impresionista cuando casi ninguna mujer lo hacía."],
@@ -352,16 +464,30 @@ const ar = p => Math.abs(p.reduce((s, q, i) => {
 A.forEach(a => a.ar = ar(a[4]));
 
 let order = [], idx = 0, score = 0, tries = 0, locked = false, finished = false;
-let results = [], found = new Set(), elapsedSec = 0, timerId = null, toastTimer = null;
-let lastSavedId = null;
+let results = [], segStates = [], found = new Set(), elapsedSec = 0;
+let timerId = null, toastTimer = null, lastSavedId = null, curZoom = 1;
 
 function fmtTime(sec) {
   const m = Math.floor(sec / 60), s = sec % 60;
   return `${m}:${String(s).padStart(2, "0")}`;
 }
-
 function isModalOpen() {
   return !$("story-modal").hidden || !$("rank-modal").hidden;
+}
+
+function renderProgressStrip() {
+  $("pstrip").innerHTML = A.map((_, k) => {
+    const cls = segStates[k] || (k === idx ? "cur" : "");
+    return `<div class="seg ${cls}"></div>`;
+  }).join("");
+}
+
+function renderDots() {
+  let html = "";
+  for (let k = 0; k < 3; k++) {
+    html += `<span class="dot${k < tries ? " used" : ""}"></span>`;
+  }
+  $("dots").innerHTML = html;
 }
 
 function startTimer() {
@@ -384,49 +510,58 @@ function showToast(text, cls) {
     void t.offsetWidth;
     t.classList.add("shake");
   }
-  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2300);
 }
 
 function renderOverlay(activeArt, activeColor, missPt) {
   let html = "";
-  // Marca discreta en los ya encontrados
   found.forEach(k => {
     const a = A[k];
-    html += `<polygon points="${pts(a)}" fill="#3ddc84" fill-opacity=".10" stroke="#3ddc84" stroke-opacity=".55" stroke-width="4" stroke-linejoin="round"/>`;
+    html += `<polygon points="${pts(a)}" fill="#3ddc84" fill-opacity=".12" stroke="#3ddc84" stroke-opacity=".55" stroke-width="5" stroke-linejoin="round"/>`;
   });
   if (activeArt) {
-    html += `<polygon points="${pts(activeArt)}" fill="${activeColor}" fill-opacity=".26" stroke="${activeColor}" stroke-width="9" stroke-linejoin="round"/>`;
+    html += `<polygon points="${pts(activeArt)}" fill="${activeColor}" fill-opacity=".28" stroke="${activeColor}" stroke-width="10" stroke-linejoin="round"/>`;
   }
   if (missPt) {
-    html += `<circle class="tap-dot" cx="${missPt[0]}" cy="${missPt[1]}" r="18" fill="none" stroke="#ff5c5c" stroke-width="9"/>`;
+    html += `<circle class="tap-dot" cx="${missPt[0]}" cy="${missPt[1]}" r="18" fill="none" stroke="#ff6b6b" stroke-width="10"/>`;
   }
   $("ov").innerHTML = html;
 }
 
 function centerOn(a) {
+  if (curZoom <= 1) return;
   const v = $("view"), st = $("stage");
-  const targetX = (a[2] / W) * st.clientWidth;
-  const targetY = (a[3] / H) * st.clientHeight;
-  // Desplaza un poco hacia arriba para que el panel inferior no tape al artista
+  const tx = (a[2] / W) * st.clientWidth;
+  const ty = (a[3] / H) * st.clientHeight;
   v.scrollTo({
-    left: targetX - v.clientWidth / 2,
-    top: targetY - v.clientHeight * 0.38,
+    left: tx - v.clientWidth / 2,
+    top: ty - v.clientHeight * 0.4,
     behavior: "smooth"
   });
 }
 
 function setZoom(z) {
-  const v = $("view"), st = $("stage");
+  const v = $("view"), st = $("stage"), wrap = $("vwrap");
   const vr = v.getBoundingClientRect(), sr = st.getBoundingClientRect();
-  const cx = Math.min(1, Math.max(0, (vr.left + vr.width / 2 - sr.left) / sr.width));
-  const cy = Math.min(1, Math.max(0, (vr.top + vr.height / 2 - sr.top) / sr.height));
+  const cx = sr.width ? Math.min(1, Math.max(0, (vr.left + vr.width / 2 - sr.left) / sr.width)) : 0.5;
+  const cy = sr.height ? Math.min(1, Math.max(0, (vr.top + vr.height / 2 - sr.top) / sr.height)) : 0.5;
 
+  curZoom = z;
   document.querySelectorAll("[data-z]").forEach(b => b.classList.toggle("on", Number(b.dataset.z) === z));
+  wrap.classList.toggle("zoomed", z > 1);
   st.style.width = (z * 100) + "%";
+  $("tip-text").textContent = z > 1
+    ? "Arrastra para moverte · Toca al personaje"
+    : "Toca al artista en el mural · Usa zoom para ver las caras";
 
   requestAnimationFrame(() => {
-    v.scrollLeft = cx * st.clientWidth - v.clientWidth / 2;
-    v.scrollTop = cy * st.clientHeight - v.clientHeight / 2;
+    if (z > 1) {
+      v.scrollLeft = cx * st.clientWidth - v.clientWidth / 2;
+      v.scrollTop = cy * st.clientHeight - v.clientHeight / 2;
+    } else {
+      v.scrollLeft = 0;
+      v.scrollTop = 0;
+    }
   });
 }
 
@@ -436,6 +571,7 @@ function start() {
   score = 0;
   elapsedSec = 0;
   results = [];
+  segStates = [];
   found.clear();
   finished = false;
   lastSavedId = null;
@@ -455,6 +591,8 @@ function showRound() {
   const a = A[order[idx]];
   tries = 0;
   locked = false;
+  renderProgressStrip();
+  renderDots();
   renderOverlay();
   $("bio").hidden = true;
   $("toast").classList.remove("show");
@@ -463,14 +601,17 @@ function showRound() {
   $("hint-box").textContent = "";
   $("btn-hint").hidden = false;
   $("prog").textContent = `Artista ${idx + 1} de ${A.length}`;
-  $("score").textContent = `Aciertos: ${score}`;
+  $("score").textContent = `✓ ${score}`;
 }
 
 function reveal(a, ok) {
   locked = true;
   found.add(order[idx]);
-  results.push(ok ? (tries === 0 ? "🟩" : "🟨") : "⬜");
-  renderOverlay(a, ok ? "#3ddc84" : "#ffd24a");
+  if (ok && tries === 0) { results.push("🟩"); segStates[idx] = "ok"; }
+  else if (ok) { results.push("🟨"); segStates[idx] = "mid"; }
+  else { results.push("⬜"); segStates[idx] = "miss"; }
+  renderProgressStrip();
+  renderOverlay(a, ok ? "#3ddc84" : "#ffd166");
   centerOn(a);
 
   const bio = $("bio");
@@ -497,12 +638,13 @@ function handleTap(clientX, clientY) {
   const t = order[idx], a = A[t];
   if (best === t) {
     if (tries === 0) score++;
-    $("score").textContent = `Aciertos: ${score}`;
+    $("score").textContent = `✓ ${score}`;
     navigator.vibrate?.(25);
-    showToast(tries === 0 ? "¡Correcto a la primera!" : "¡Ahora sí!", "ok");
+    showToast(tries === 0 ? "¡A la primera!" : "¡Correcto!", "ok");
     reveal(a, true);
   } else {
     tries++;
+    renderDots();
     navigator.vibrate?.([30, 30, 30]);
     renderOverlay(null, null, [x, y]);
     if (tries >= 3) {
@@ -511,12 +653,12 @@ function handleTap(clientX, clientY) {
     } else if (best === null) {
       showToast("Ahí no hay nadie. Prueba otra vez.", "bad");
     } else {
-      showToast(`Ese es ${A[best][0]} (${A[best][1].toLowerCase()}). Inténtalo otra vez.`, "bad");
+      showToast(`Ese es ${A[best][0]} (${A[best][1].toLowerCase()}). Sigue buscando.`, "bad");
     }
   }
 }
 
-/* Protección táctil: distingue toque limpio de arrastrar o hacer pinch-zoom */
+/* Protección táctil: distingue toque de arrastrar / zoom */
 const ptrs = new Map();
 let multiTouch = false;
 $("stage").addEventListener("pointerdown", e => {
@@ -538,22 +680,17 @@ $("stage").addEventListener("pointerup", e => {
   }
 });
 
-/* Pista opcional */
 $("btn-hint").onclick = () => {
   const a = A[order[idx]];
-  $("hint-box").textContent = "Pista: hace de " + a[1].toLowerCase();
+  $("hint-box").textContent = "💡 Pista: hace de " + a[1].toLowerCase();
   $("hint-box").hidden = false;
   $("btn-hint").hidden = true;
 };
 
-/* Siguiente ronda o final */
 $("next").onclick = () => {
   idx++;
-  if (idx >= A.length) {
-    finishGame();
-  } else {
-    showRound();
-  }
+  if (idx >= A.length) finishGame();
+  else showRound();
 };
 
 function finishGame() {
@@ -564,48 +701,57 @@ function finishGame() {
   $("game").hidden = true;
   $("end").hidden = false;
 
-  $("fin").textContent = `${score} / ${A.length} a la primera`;
+  $("fin").textContent = `${score} / ${A.length}`;
   const msg = score >= A.length * 0.85
     ? "¡Nivel experto! Conoces el mural al dedillo."
     : score >= A.length * 0.55
       ? "¡Muy buen ojo! Con otra ronda lo clavas."
       : "Ahora ya conoces a todos. ¡Vuelve a intentarlo!";
-  $("finp").textContent = `${msg} · Tiempo: ${fmtTime(elapsedSec)}`;
+  $("finp").textContent = `Aciertos a la primera · ${fmtTime(elapsedSec)} · ${msg}`;
   $("emojis").textContent = results.join("");
 
-  const savedName = localStorage.getItem("pesebre_last_user") || "";
-  $("uname").value = savedName;
+  $("uname").value = localStorage.getItem("pesebre_last_user") || "";
   refreshLeaderboards();
 }
 
-/* ---------------- LEADERBOARD (Local + Firebase opcional) ---------------- */
-function sortEntries(list) {
-  return list
+/* ---------------- LEADERBOARD (JSON online o ranking.json + local) ---------------- */
+function normalizeList(raw) {
+  const arr = Array.isArray(raw) ? raw : (raw && typeof raw === "object" ? Object.values(raw) : []);
+  const seen = new Set();
+  return arr
     .filter(e => e && typeof e.name === "string" && typeof e.score === "number")
-    .sort((a, b) => (b.score - a.score) || (a.timeSec - b.timeSec) || (a.date - b.date))
+    .filter(e => {
+      const key = e.id || `${e.name}_${e.score}_${e.timeSec}_${e.date || 0}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .sort((a, b) => (b.score - a.score) || ((a.timeSec || 9999) - (b.timeSec || 9999)) || ((a.date || 0) - (b.date || 0)))
     .slice(0, 30);
 }
 
 function getLocalBoard() {
-  try {
-    return sortEntries(JSON.parse(localStorage.getItem(LS_KEY) || "[]"));
-  } catch {
-    return [];
-  }
+  try { return normalizeList(JSON.parse(localStorage.getItem(LS_KEY) || "[]")); }
+  catch { return []; }
 }
 
 async function fetchLeaderboard() {
-  const base = FIREBASE_DB_URL.replace(/\/+$/, "");
-  if (!base) return { entries: getLocalBoard(), global: false };
-  try {
-    const res = await fetch(`${base}/scores.json`);
-    if (!res.ok) throw new Error();
-    const data = await res.json();
-    const arr = data ? Object.values(data) : [];
-    return { entries: sortEntries(arr), global: true };
-  } catch {
-    return { entries: getLocalBoard(), global: false };
+  // 1) JSON online compartido (Firebase Realtime Database)
+  if (RANKING_JSON_URL) {
+    try {
+      const res = await fetch(RANKING_JSON_URL, { cache: "no-store" });
+      if (!res.ok) throw new Error();
+      const data = await res.json();
+      return { entries: normalizeList(data), mode: "Ranking global" };
+    } catch {}
   }
+  // 2) Fallback: combina ranking.json del repo (si existe) + puntuaciones locales
+  let staticData = [];
+  try {
+    const res = await fetch("ranking.json", { cache: "no-store" });
+    if (res.ok) staticData = await res.json();
+  } catch {}
+  return { entries: normalizeList([...staticData, ...getLocalBoard()]), mode: "Ranking local" };
 }
 
 async function saveScoreEntry(name) {
@@ -620,15 +766,12 @@ async function saveScoreEntry(name) {
   lastSavedId = entry.id;
   localStorage.setItem("pesebre_last_user", entry.name);
 
-  // Guarda siempre copia local
-  const local = sortEntries([...getLocalBoard(), entry]);
+  const local = normalizeList([...getLocalBoard(), entry]);
   localStorage.setItem(LS_KEY, JSON.stringify(local));
 
-  // Si hay Firebase configurado, guarda en el ranking global
-  const base = FIREBASE_DB_URL.replace(/\/+$/, "");
-  if (base) {
+  if (RANKING_JSON_URL) {
     try {
-      await fetch(`${base}/scores.json`, {
+      await fetch(RANKING_JSON_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(entry)
@@ -637,42 +780,64 @@ async function saveScoreEntry(name) {
   }
 }
 
-function renderBoard(listEl, entries) {
-  listEl.innerHTML = "";
+function renderBoard(container, entries) {
+  container.innerHTML = "";
   if (!entries.length) {
-    listEl.innerHTML = `<p class="lb-empty">Todavía no hay puntuaciones. ¡Estrena el ranking!</p>`;
+    container.innerHTML = `<p class="lb-empty">Todavía no hay puntuaciones. ¡Estrena el podio!</p>`;
     return;
   }
-  entries.slice(0, 20).forEach((e, n) => {
-    const li = document.createElement("li");
-    li.className = "lb-row" + (e.id && e.id === lastSavedId ? " me" : "");
 
-    const pos = document.createElement("span");
-    pos.className = "lb-pos";
-    pos.textContent = n === 0 ? "🥇" : n === 1 ? "🥈" : n === 2 ? "🥉" : (n + 1);
+  // Podio Top 3 (orden visual: 2º - 1º - 3º)
+  if (entries.length >= 2) {
+    const pod = document.createElement("div");
+    pod.className = "podium";
+    const slots = [
+      { idx: 1, medal: "🥈", cls: "p2" },
+      { idx: 0, medal: "🥇", cls: "p1" },
+      { idx: 2, medal: "🥉", cls: "p3" }
+    ];
+    slots.forEach(s => {
+      const e = entries[s.idx];
+      const col = document.createElement("div");
+      col.className = `pod-col ${s.cls}` + (e && e.id === lastSavedId ? " me" : "");
+      if (e) {
+        const m = document.createElement("div"); m.className = "pod-medal"; m.textContent = s.medal;
+        const n = document.createElement("div"); n.className = "pod-name"; n.textContent = e.name;
+        const sc = document.createElement("div"); sc.className = "pod-score"; sc.textContent = `${e.score}/${e.total || A.length}`;
+        const tm = document.createElement("div"); tm.className = "pod-time"; tm.textContent = fmtTime(e.timeSec || 0);
+        col.append(m, n, sc, tm);
+      } else {
+        col.innerHTML = `<div class="pod-medal">${s.medal}</div><div class="pod-name" style="color:var(--mut)">—</div>`;
+      }
+      pod.appendChild(col);
+    });
+    container.appendChild(pod);
+  }
 
-    const nm = document.createElement("span");
-    nm.className = "lb-name";
-    nm.textContent = e.name;
-
-    const ptsEl = document.createElement("span");
-    ptsEl.className = "lb-pts";
-    ptsEl.textContent = `${e.score}/${e.total || A.length}`;
-
-    const tm = document.createElement("span");
-    tm.className = "lb-time";
-    tm.textContent = fmtTime(e.timeSec || 0);
-
-    li.append(pos, nm, ptsEl, tm);
-    listEl.appendChild(li);
-  });
+  const startIdx = entries.length >= 2 ? 3 : 0;
+  const rest = entries.slice(startIdx, 20);
+  if (rest.length) {
+    const ol = document.createElement("ol");
+    ol.className = "lb-list";
+    rest.forEach((e, k) => {
+      const rank = startIdx + k + 1;
+      const li = document.createElement("li");
+      li.className = "lb-row" + (e.id && e.id === lastSavedId ? " me" : "");
+      const pos = document.createElement("span"); pos.className = "lb-pos"; pos.textContent = rank === 1 ? "🥇" : rank;
+      const nm = document.createElement("span"); nm.className = "lb-name"; nm.textContent = e.name;
+      const sc = document.createElement("span"); sc.className = "lb-pts"; sc.textContent = `${e.score}/${e.total || A.length}`;
+      const tm = document.createElement("span"); tm.className = "lb-time"; tm.textContent = fmtTime(e.timeSec || 0);
+      li.append(pos, nm, sc, tm);
+      ol.appendChild(li);
+    });
+    container.appendChild(ol);
+  }
 }
 
 async function refreshLeaderboards() {
-  const { entries, global } = await fetchLeaderboard();
-  const label = global ? "Ranking compartido" : "Ranking de este dispositivo";
-  $("lb-mode-end").textContent = label;
-  $("lb-mode-modal").textContent = label;
+  const { entries, mode } = await fetchLeaderboard();
+  $("lb-mode-end").textContent = mode;
+  $("lb-mode-modal").textContent = mode;
   renderBoard($("lb-end"), entries);
   renderBoard($("lb-modal"), entries);
 }
@@ -689,11 +854,10 @@ $("save-form").addEventListener("submit", async e => {
   await refreshLeaderboards();
 });
 
-/* Compartir resultado */
 $("share-btn").onclick = async () => {
-  const txt = `Busca al artista en el pesebre 🎨\n${score}/${A.length} a la primera en ${fmtTime(elapsedSec)}\n${results.join("")}\n${location.href}`;
+  const txt = `El pesebre del arte ✦\n${score}/${A.length} a la primera en ${fmtTime(elapsedSec)}\n${results.join("")}\n${location.href}`;
   if (navigator.share) {
-    try { await navigator.share({ title: "Busca al artista en el pesebre", text: txt }); return; } catch {}
+    try { await navigator.share({ title: "El pesebre del arte", text: txt }); return; } catch {}
   }
   try {
     await navigator.clipboard.writeText(txt);
@@ -702,11 +866,8 @@ $("share-btn").onclick = async () => {
   } catch {}
 };
 
-/* Controles generales */
 $("again").onclick = start;
 document.querySelectorAll("[data-z]").forEach(b => b.onclick = () => setZoom(Number(b.dataset.z)));
-
-/* Modales */
 $("btn-story").onclick = () => { $("story-modal").hidden = false; };
 $("btn-rank").onclick = () => { $("rank-modal").hidden = false; refreshLeaderboards(); };
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => { $(b.dataset.close).hidden = true; });
