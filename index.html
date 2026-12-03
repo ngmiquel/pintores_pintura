@@ -16,14 +16,16 @@
   --primary:#1d2e5c;
   --primary-fg:#ffffff;
   --gold:#c98f1a;
-  --gold-soft:#fff6db;
-  --gold-line:#e7bf5b;
+  --gold-soft:#fff4cf;
+  --gold-line:#e2ae33;
   --ok:#1f844b;
   --ok-bg:#e6f6ed;
   --bad:#c8372d;
   --bad-bg:#fdecec;
-  --warn:#9d6b09;
+  --warn:#8f5e04;
   --warn-bg:#fff5d6;
+  --fire:#d9531e;
+  --fire-bg:#fff0e6;
   --shadow:0 6px 22px rgba(26,33,56,.08);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -38,7 +40,7 @@ body{
 
 .app{
   display:flex;flex-direction:column;max-width:720px;margin:0 auto;
-  padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(24px + env(safe-area-inset-bottom,0px));
+  padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(92px + env(safe-area-inset-bottom,0px));
   gap:11px;
 }
 
@@ -75,15 +77,15 @@ button.alt{
 }
 button.sm{padding:8px 11px;font-size:.8rem;border-radius:9px}
 
-/* Barra de progreso de 17 pasos */
+/* Barra de progreso de 10 pasos */
 .progress-strip{
-  display:grid;grid-template-columns:repeat(17,1fr);gap:3px;padding:0 2px;
+  display:grid;grid-template-columns:repeat(10,1fr);gap:4px;padding:0 2px;
 }
 .seg{
-  height:5px;border-radius:99px;background:#e2d8c5;
+  height:6px;border-radius:99px;background:#e2d8c5;
   transition:background .25s,transform .25s;
 }
-.seg.cur{background:var(--gold);transform:scaleY(1.35)}
+.seg.cur{background:var(--gold);transform:scaleY(1.3)}
 .seg.ok{background:var(--ok)}
 .seg.mid{background:#e4a823}
 .seg.miss{background:#b4bac8}
@@ -92,34 +94,60 @@ button.sm{padding:8px 11px;font-size:.8rem;border-radius:9px}
 #game{display:flex;flex-direction:column;gap:10px}
 .target-card{
   background:var(--card);border:1.5px solid var(--line);border-radius:16px;
-  padding:11px 14px;box-shadow:var(--shadow);
+  padding:12px 14px;box-shadow:var(--shadow);
 }
 .meta-row{
-  display:flex;justify-content:space-between;align-items:center;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;
   font-size:.76rem;color:var(--mut);margin-bottom:6px;
 }
-.pills{display:flex;gap:6px;align-items:center}
+.pills{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
 .pill{
   padding:3px 9px;border-radius:999px;background:var(--bg);
-  border:1px solid var(--line);font-weight:700;color:var(--fg);
+  border:1px solid var(--line);font-weight:700;color:var(--fg);font-size:.76rem;
 }
 .pill.ok{color:var(--ok);background:var(--ok-bg);border-color:#b6e5ca}
-.target-main{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill.fire{
+  color:var(--fire);background:var(--fire-bg);border-color:#f8c4a6;
+  animation:popIn .25s ease-out;
+}
+@keyframes popIn{0%{transform:scale(.75);opacity:0}100%{transform:scale(1);opacity:1}}
+
+.target-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 .target-who{min-width:0}
 .target-who small{display:block;font-size:.72rem;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
 .target-who b{
-  font:700 1.44rem/1.15 Georgia,"Times New Roman",serif;
+  font:700 1.5rem/1.15 Georgia,"Times New Roman",serif;
   color:var(--primary);display:block;margin-top:2px;
 }
-.tries-row{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:.76rem;color:var(--mut)}
+.tries-row{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--mut);flex:0 0 auto;padding-bottom:3px}
 .dots{display:inline-flex;gap:4px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);transition:opacity .2s,transform .2s}
-.dot.used{background:var(--bad);opacity:.28;transform:scale(.8)}
-#hint-box{
-  display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;
-  font-size:.8rem;font-weight:600;color:var(--warn);
-  background:var(--warn-bg);border:1px solid var(--gold-line);
+.dot{width:9px;height:9px;border-radius:50%;background:var(--gold);transition:opacity .2s,transform .2s}
+.dot.used{background:var(--bad);opacity:.26;transform:scale(.8)}
+
+/* Botón de pista grande y bien visible */
+.hint-area{margin-top:10px}
+#btn-hint{
+  width:100%;padding:12px 16px;font-size:.94rem;font-weight:700;
+  border-radius:12px;
+  background:linear-gradient(180deg,#fff7dc 0%,#ffe9a8 100%);
+  color:#7a4e00;border:2px solid var(--gold-line);
+  box-shadow:0 3px 10px rgba(201,143,26,.18);
 }
+#hint-box{
+  width:100%;padding:10px 14px;border-radius:12px;text-align:center;
+  font-size:.92rem;font-weight:700;color:var(--warn);
+  background:var(--warn-bg);border:1.5px solid var(--gold-line);
+}
+
+/* Referencia en vivo del ranking */
+.live-rank{
+  margin-top:9px;padding-top:8px;border-top:1px solid var(--line-soft);
+  font-size:.79rem;font-weight:600;color:var(--mut);
+  display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;
+}
+.live-rank strong{color:var(--primary)}
+.live-rank.podium-hit{color:var(--ok)}
+.live-rank.podium-hit strong{color:var(--ok)}
 
 /* Visor del mural con zoom táctil nativo por pellizco */
 .view-wrap{
@@ -136,11 +164,18 @@ button.sm{padding:8px 11px;font-size:.8rem;border-radius:9px}
 #stage img{width:100%;height:auto;display:block;pointer-events:none;-webkit-user-drag:none}
 #stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
-.zoom-hint{
-  text-align:center;font-size:.77rem;color:var(--mut);margin:-2px 0 2px;
+.under-mural{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:0 2px;
+}
+.zoom-hint{font-size:.76rem;color:var(--mut)}
+#plant-btn{
+  padding:8px 12px;font-size:.78rem;border-radius:9px;
+  background:var(--ok-bg);color:var(--ok);border:1.5px solid #a8dfc0;
+  box-shadow:none;font-weight:700;margin-left:auto;
 }
 
-/* Toast flotante */
+/* Toast flotante para fallos dentro de la imagen */
 #toast{
   position:absolute;left:50%;bottom:12px;transform:translateX(-50%);
   max-width:92%;padding:9px 15px;border-radius:999px;
@@ -149,16 +184,37 @@ button.sm{padding:8px 11px;font-size:.8rem;border-radius:9px}
   opacity:0;transition:opacity .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 #toast.show{opacity:1}
-#toast.ok{background:var(--ok);color:#fff}
 #toast.bad{background:var(--bad);color:#fff}
-#toast.warn{background:#2d2410;color:#ffe082;border:1px solid #f4c95d}
 
-/* Panel deslizable de biografía */
+/* Barra rápida de acierto/revelación con auto-avance y botón opcional "Leer bio" */
+#round-bar{
+  position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  z-index:24;max-width:696px;margin:0 auto;
+  background:var(--card);border:2px solid var(--ok);border-radius:16px;
+  box-shadow:0 12px 32px rgba(20,25,40,.24);overflow:hidden;
+  animation:slideUp .18s ease-out;
+}
+#round-bar.revealed{border-color:var(--gold-line)}
+.rb-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 12px;
+}
+.rb-text{min-width:0}
+.rb-title{font-weight:800;font-size:.94rem;color:var(--ok);line-height:1.2}
+#round-bar.revealed .rb-title{color:var(--warn)}
+.rb-sub{font-size:.78rem;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb-btns{display:flex;gap:6px;flex:0 0 auto}
+.rb-btns button{padding:9px 12px;font-size:.82rem;border-radius:10px}
+.rb-timer{height:4px;background:var(--line-soft);width:100%}
+.rb-fill{height:100%;width:100%;background:var(--ok);transform-origin:left}
+#round-bar.revealed .rb-fill{background:var(--gold)}
+
+/* Panel deslizable de biografía (solo si el usuario pulsa "Leer bio") */
 #bio{
-  position:fixed;left:0;right:0;bottom:0;z-index:25;
+  position:fixed;left:0;right:0;bottom:0;z-index:26;
   max-width:720px;margin:0 auto;
   background:var(--card);border-top:3px solid var(--ok);
-  border-radius:22px 22px 0 0;box-shadow:0 -10px 34px rgba(26,33,56,.2);
+  border-radius:22px 22px 0 0;box-shadow:0 -10px 34px rgba(26,33,56,.22);
   padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));
   animation:slideUp .22s ease-out;
 }
@@ -171,7 +227,7 @@ button.sm{padding:8px 11px;font-size:.8rem;border-radius:9px}
   background:var(--ok-bg);color:var(--ok);border:1px solid #b6e5ca;white-space:nowrap;
 }
 #bio.revealed .role-tag{background:var(--warn-bg);color:var(--warn);border-color:var(--gold-line)}
-#bio p{margin:0 0 14px;font-size:.93rem;line-height:1.5;color:#2c3347;max-height:26vh;overflow:auto}
+#bio p{margin:0 0 14px;font-size:.93rem;line-height:1.5;color:#2c3347;max-height:28vh;overflow:auto}
 #bio button{width:100%;padding:13px;font-size:.94rem}
 
 /* Pantalla final */
@@ -184,9 +240,13 @@ button.sm{padding:8px 11px;font-size:.8rem;border-radius:9px}
   background:var(--gold-soft);color:var(--warn);border:1px solid var(--gold-line);
   font-size:.75rem;font-weight:700;letter-spacing:.4px;margin-bottom:6px;
 }
-.end-score{font:700 2.2rem/1.1 Georgia,"Times New Roman",serif;color:var(--primary);margin:4px 0}
-.end-sub{color:var(--mut);font-size:.9rem;margin:4px 0 10px}
-.emoji-bar{font-size:1.05rem;letter-spacing:2px;margin:10px 0;word-break:break-all}
+.end-score{font:700 2.3rem/1.1 Georgia,"Times New Roman",serif;color:var(--primary);margin:4px 0}
+.end-sub{color:var(--mut);font-size:.9rem;margin:4px 0 8px}
+.end-rank-msg{
+  display:inline-block;padding:5px 12px;border-radius:999px;
+  background:var(--ok-bg);color:var(--ok);font-size:.82rem;font-weight:700;margin-bottom:6px;
+}
+.emoji-bar{font-size:1.15rem;letter-spacing:3px;margin:8px 0;word-break:break-all}
 
 /* Formulario guiado Nombre + Inicial */
 .name-form{display:flex;flex-direction:column;gap:8px;margin-top:14px;text-align:left}
@@ -207,7 +267,7 @@ button.sm{padding:8px 11px;font-size:.8rem;border-radius:9px}
   font-size:.82rem;font-weight:600;color:var(--bad);background:var(--bad-bg);
   border:1px solid #f4c2be;border-radius:10px;padding:8px 10px;text-align:center;
 }
-#save-btn{width:100%;padding:12px;font-size:.92rem}
+#save-btn{width:100%;padding:12px;font-size:.94rem}
 .end-btns{display:flex;gap:8px;margin-top:12px}
 .end-btns button{flex:1;padding:12px}
 
@@ -301,7 +361,7 @@ button.sm{padding:8px 11px;font-size:.8rem;border-radius:9px}
 @keyframes sh{25%{transform:translateX(-50%) translateX(-6px)}75%{transform:translateX(-50%) translateX(6px)}}
 .tap-dot{animation:pop .75s ease-out forwards}
 @keyframes pop{0%{r:14;opacity:.95}100%{r:52;opacity:0}}
-@media(prefers-reduced-motion:reduce){.shake,#bio,.modal,.tap-dot,#stage.anim{animation:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.shake,#bio,#round-bar,.modal,.tap-dot,#stage.anim,.pill.fire{animation:none;transition:none}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -312,7 +372,7 @@ button.sm{padding:8px 11px;font-size:.8rem;border-radius:9px}
       <div class="brand-star" aria-hidden="true">✦</div>
       <div>
         <h1>El pesebre del arte</h1>
-        <small>Busca a los 17 artistas</small>
+        <small>Partida rápida · 10 artistas al azar</small>
       </div>
     </div>
     <div class="top-actions">
@@ -326,24 +386,31 @@ button.sm{padding:8px 11px;font-size:.8rem;border-radius:9px}
 
     <div class="target-card">
       <div class="meta-row">
-        <span id="prog">Artista 1 de 17</span>
+        <span id="prog">Artista 1 de 10</span>
         <div class="pills">
-          <span class="pill ok" id="score">✓ 0</span>
+          <span class="pill fire" id="streak-pill" hidden>🔥 ×2</span>
+          <span class="pill ok" id="score">0 pts</span>
           <span class="pill" id="timer">0:00</span>
         </div>
       </div>
-      <div class="target-main">
+
+      <div class="target-top">
         <div class="target-who">
           <small>Encuentra en el mural a</small>
           <b id="name"></b>
-          <div class="tries-row">
-            <span>Intentos:</span>
-            <span class="dots" id="dots"></span>
-          </div>
-          <div id="hint-box" hidden></div>
         </div>
-        <button class="alt sm" id="btn-hint" type="button">💡 Pista</button>
+        <div class="tries-row">
+          <span>Intentos:</span>
+          <span class="dots" id="dots"></span>
+        </div>
       </div>
+
+      <div class="hint-area">
+        <button id="btn-hint" type="button">💡 Ver pista (¿qué personaje es?)</button>
+        <div id="hint-box" hidden></div>
+      </div>
+
+      <div class="live-rank" id="live-rank">🎯 Cada acierto suma puntos (100 / 50 / 25) + bonus rapidez</div>
     </div>
 
     <div class="view-wrap" id="vwrap">
@@ -353,13 +420,18 @@ button.sm{padding:8px 11px;font-size:.8rem;border-radius:9px}
       </div>
       <div id="toast" role="status" aria-live="polite"></div>
     </div>
-    <div class="zoom-hint" id="zhint">Pellizca la imagen con dos dedos para hacer zoom</div>
+
+    <div class="under-mural">
+      <span class="zoom-hint" id="zhint">Pellizca con dos dedos para hacer zoom</span>
+      <button id="plant-btn" type="button" hidden>✋ Plantarme y guardar</button>
+    </div>
   </div>
 
   <div id="end" hidden>
     <div class="end-card">
-      <span class="end-badge">✦ MURAL COMPLETADO ✦</span>
+      <span class="end-badge" id="end-badge">✦ PARTIDA COMPLETADA ✦</span>
       <div class="end-score" id="fin"></div>
+      <div class="end-rank-msg" id="end-rank-msg" hidden></div>
       <p class="end-sub" id="finp"></p>
       <div class="emoji-bar" id="emojis"></div>
 
@@ -382,7 +454,7 @@ button.sm{padding:8px 11px;font-size:.8rem;border-radius:9px}
 
       <div class="end-btns">
         <button class="alt" id="share-btn" type="button">Compartir</button>
-        <button id="again" type="button">Jugar otra vez</button>
+        <button id="again" type="button">Otra partida (10 nuevos)</button>
       </div>
     </div>
   </div>
@@ -397,7 +469,22 @@ button.sm{padding:8px 11px;font-size:.8rem;border-radius:9px}
   </section>
 </div>
 
-<!-- Ficha deslizable del artista -->
+<!-- Barra rápida de acierto/revelación (auto-avance para no cortar el ritmo) -->
+<div id="round-bar" hidden>
+  <div class="rb-inner">
+    <div class="rb-text">
+      <div class="rb-title" id="rb-title"></div>
+      <div class="rb-sub" id="rb-sub"></div>
+    </div>
+    <div class="rb-btns">
+      <button class="alt" id="rb-bio" type="button">📖 Bio</button>
+      <button id="rb-next" type="button">Siguiente →</button>
+    </div>
+  </div>
+  <div class="rb-timer"><div class="rb-fill" id="rb-fill"></div></div>
+</div>
+
+<!-- Ficha deslizable de biografía (opcional) -->
 <div id="bio" hidden>
   <div class="sheet-handle"></div>
   <div class="bio-head">
@@ -427,8 +514,10 @@ button.sm{padding:8px 11px;font-size:.8rem;border-radius:9px}
 
 <script>
 const W = 2408, H = 1520;
+const ROUND_COUNT = 10;
+const MIN_PLANT = 5;
 const RANKING_JSON_URL = "https://pintores-f1c3b-default-rtdb.europe-west1.firebasedatabase.app/scores.json";
-const LS_KEY = "pesebre_ranking_v2";
+const LS_KEY = "pesebre_ranking_v3";
 
 // [nombre, papel, x, y, polígono, texto] (zonas originales intactas)
 const A = [
@@ -470,16 +559,13 @@ A.forEach(a => a.ar = ar(a[4]));
 const ALLOWED_FIRST_RE = /^[A-Za-zÁÉÍÓÚÀÈÌÒÙÏÜÑÇáéíóúàèìòùïüñç]{2,15}( [A-Za-zÁÉÍÓÚÀÈÌÒÙÏÜÑÇáéíóúàèìòùïüñç]{2,10})?$/;
 const ALLOWED_LAST_RE = /^[A-Za-zÁÉÍÓÚÀÈÌÒÙÏÜÑÇáéíóúàèìòùïüñç]$/;
 
-// Subcadenas prohibidas (insultos ES/CA/EN + personajes polémicos/criminales/dictadores)
 const BAN_SUB = [
-  // Personajes polémicos, dictadores, criminales, terrorismo y política
   "hitler","hittler","adolf","epstein","epstien","netanyah","stalin","mussolini","franco",
   "pinochet","binladen","osama","saddam","gadafi","gaddafi","mengele","himmler","goebbels",
   "polpot","videla","maduro","chavez","putin","kimjong","trump","diddy","pdiddy","dahmer",
   "bundy","manson","breivik","hamas","hezbol","alqaeda","daesh","taliban","nazi","gestapo",
   "auschwitz","holocaust","kuklux","fascist","abascal","ayuso","puigdemont","feijoo",
   "sanchez","biden","obama","zelensk","milei","bolsonar",
-  // Castellano
   "puta","puto","puton","putit","hijoput","hijodeput","hdp","cabron","gilipoll","subnormal",
   "retrasad","imbecil","idiota","estupid","maricon","marica","boller","zorra","guarra",
   "mierda","cagar","cagon","joder","jodid","follar","follad","follon","polla","cipote",
@@ -487,17 +573,14 @@ const BAN_SUB = [
   "mamada","mamon","chupap","comep","lamecul","violador","violar","pedofil","pederast",
   "incest","suicid","asesin","terrorist","cocain","heroin","marihuan","porno","capull",
   "malparid","gonorre","hostia","ostia","caracul","comemierd","soplap",
-  // Català
   "filldeput","malparit","cabro","collon","merda","fotre","fotut","xona","carall",
   "meuca","bagassa","porca","cagada","pixar","xuclap","llepac","marico","putada","capdecon",
-  // English
   "fuck","shit","bitch","cunt","dick","cock","pussy","whore","slut","bastard","nigger",
   "nigga","faggot","retard","penis","vagina","boobs","tits","hentai","milf","bdsm",
   "rapist","incel","cuck","wanker","twat","arsehole","asshole","blowjob","handjob",
   "dildo","cumshot","jizz","skank"
 ];
 
-// Palabras cortas solo bloqueadas si coinciden como palabra completa (evita falsos positivos como Mariano o Violeta)
 const BAN_EXACT = new Set([
   "ano","ass","cum","sex","sexo","gay","fag","hoe","tit","fuk","fck","wtf","stfu","kys",
   "eta","kkk","ss","piss","crap","suck","boob","nude","pito","culo","paja","teta","cono",
@@ -521,14 +604,12 @@ function isCleanName(firstRaw, lastRaw) {
   const firstPlain = normalizeText(firstRaw);
   const words = firstPlain.split(/\s+/).filter(Boolean);
 
-  // Palabras exactas prohibidas
   for (const w of words) {
     const wNoN = w.replace(/ñ/g, "n");
     const wFold = wNoN.replace(/(.)\1{2,}/g, "$1").replace(/([aeiou])\1+/g, "$1");
     if (BAN_EXACT.has(w) || BAN_EXACT.has(wNoN) || BAN_EXACT.has(wFold)) return false;
   }
 
-  // Comprueba tanto el nombre solo como unido a la inicial (evita trucos como "Hitle" + "r")
   const candidates = [firstPlain, fullPlain].flatMap(s => {
     const compact = s.replace(/[^a-zñ]/g, "");
     const noN = compact.replace(/ñ/g, "n");
@@ -555,7 +636,6 @@ function formatDisplayName(firstRaw, lastRaw) {
   return `${cleanFirst} ${cleanLast}.`;
 }
 
-// Limpieza en vivo: solo permite letras (y un espacio en Nombre)
 $("ufirst").addEventListener("input", e => {
   e.target.value = e.target.value
     .replace(/[^A-Za-zÁÉÍÓÚÀÈÌÒÙÏÜÑÇáéíóúàèìòùïüñç ]/g, "")
@@ -592,7 +672,7 @@ function applyTransform(animate = false) {
   vwrap.style.touchAction = scale > 1 ? "none" : "pan-y";
   $("zhint").textContent = scale > 1
     ? "Arrastra para moverte · Pellizca para alejar"
-    : "Pellizca la imagen con dos dedos para hacer zoom";
+    : "Pellizca con dos dedos para hacer zoom";
 }
 
 function centerOn(a) {
@@ -714,10 +794,12 @@ vwrap.addEventListener("click", e => {
 
 window.addEventListener("resize", () => applyTransform(false));
 
-/* ---------------- LÓGICA DEL JUEGO ---------------- */
-let order = [], idx = 0, score = 0, tries = 0, locked = false, finished = false;
-let results = [], segStates = [], found = new Set(), elapsedSec = 0;
-let timerId = null, toastTimer = null, lastSavedId = null;
+/* ---------------- LÓGICA DEL JUEGO (10 ARTISTAS, PUNTOS, RACHA Y FLUJO RÁPIDO) ---------------- */
+let order = [], idx = 0, score = 0, hits = 0, completed = 0, tries = 0, streak = 0;
+let locked = false, finished = false, planted = false;
+let results = [], segStates = [], found = new Set(), elapsedSec = 0, roundSec = 0;
+let timerId = null, toastTimer = null, autoNextTimer = null, lastSavedId = null;
+let cachedBoard = [], currentRevealed = null, currentRevealedOk = true;
 
 function fmtTime(sec) {
   const m = Math.floor(sec / 60), s = sec % 60;
@@ -725,7 +807,7 @@ function fmtTime(sec) {
 }
 
 function renderProgressStrip() {
-  $("pstrip").innerHTML = A.map((_, k) => {
+  $("pstrip").innerHTML = order.map((_, k) => {
     const cls = segStates[k] || (k === idx ? "cur" : "");
     return `<div class="seg ${cls}"></div>`;
   }).join("");
@@ -737,27 +819,89 @@ function renderDots() {
   $("dots").innerHTML = html;
 }
 
+function renderStreak() {
+  const sp = $("streak-pill");
+  if (streak >= 2) {
+    sp.textContent = `🔥 ×${streak}`;
+    sp.hidden = false;
+  } else {
+    sp.hidden = true;
+  }
+}
+
+function projectedPosition(ptsVal, timeVal) {
+  let pos = 1;
+  for (const e of cachedBoard) {
+    const better = (e.score > ptsVal) || (e.score === ptsVal && (e.timeSec ?? 9999) < timeVal);
+    if (better) pos++;
+  }
+  return pos;
+}
+
+function updateLiveRank() {
+  const el = $("live-rank");
+  el.classList.remove("podium-hit");
+
+  if (!cachedBoard.length) {
+    el.innerHTML = score > 0
+      ? `🥇 ¡Con <strong>${score} pts</strong> estrenarías el 1.º puesto del ranking!`
+      : `🏆 ¡Estrena el ranking! Cada acierto suma puntos (100 / 50 / 25) + rapidez`;
+    if (score > 0) el.classList.add("podium-hit");
+    return;
+  }
+
+  if (score === 0) {
+    const cutoff = cachedBoard[Math.min(2, cachedBoard.length - 1)].score;
+    el.innerHTML = cachedBoard.length >= 3
+      ? `🎯 El Top 3 empieza en <strong>${cutoff} pts</strong> · Suma 100 / 50 / 25 por acierto`
+      : `🎯 Hay sitio libre en el podio · Suma 100 / 50 / 25 pts por acierto`;
+    return;
+  }
+
+  const pos = projectedPosition(score, elapsedSec);
+  if (pos === 1) {
+    el.classList.add("podium-hit");
+    el.innerHTML = `🥇 ¡Con <strong>${score} pts</strong> irías <strong>1.º</strong> en el ranking!`;
+  } else if (pos <= 3) {
+    el.classList.add("podium-hit");
+    const diff = Math.max(1, cachedBoard[0].score - score);
+    el.innerHTML = `🏆 Irías <strong>${pos}.º</strong> en el podio · A <strong>${diff} pts</strong> del 1.º`;
+  } else {
+    const third = cachedBoard[2];
+    const diff = Math.max(1, (third ? third.score : 0) - score);
+    el.innerHTML = `📈 Irías <strong>${pos}.º</strong> · A <strong>${diff} pts</strong> de entrar en el podio`;
+  }
+}
+
+function updatePlantButton() {
+  const btn = $("plant-btn");
+  const canPlant = !finished && completed >= MIN_PLANT && completed < ROUND_COUNT;
+  btn.hidden = !canPlant;
+  if (canPlant) {
+    btn.textContent = `✋ Plantarme y guardar (${score} pts)`;
+  }
+}
+
 function startTimer() {
   clearInterval(timerId);
   timerId = setInterval(() => {
     if (!locked && !finished && $("story-modal").hidden) {
       elapsedSec++;
+      roundSec++;
       $("timer").textContent = fmtTime(elapsedSec);
     }
   }, 1000);
 }
 
-function showToast(text, cls) {
+function showErrorToast(text) {
   const t = $("toast");
   clearTimeout(toastTimer);
   t.textContent = text;
-  t.className = `${cls} show`;
-  if (cls === "bad") {
-    t.classList.remove("shake");
-    void t.offsetWidth;
-    t.classList.add("shake");
-  }
-  toastTimer = setTimeout(() => t.classList.remove("show"), 2300);
+  t.className = "bad show";
+  t.classList.remove("shake");
+  void t.offsetWidth;
+  t.classList.add("shake");
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
 }
 
 function renderOverlay(activeArt, activeColor, missPt) {
@@ -775,15 +919,26 @@ function renderOverlay(activeArt, activeColor, missPt) {
   $("ov").innerHTML = html;
 }
 
+function clearAutoNext() {
+  clearTimeout(autoNextTimer);
+  autoNextTimer = null;
+}
+
 function start() {
-  order = [...A.keys()].sort(() => Math.random() - 0.5);
+  clearAutoNext();
+  order = [...A.keys()].sort(() => Math.random() - 0.5).slice(0, ROUND_COUNT);
   idx = 0;
   score = 0;
+  hits = 0;
+  completed = 0;
+  streak = 0;
   elapsedSec = 0;
+  roundSec = 0;
   results = [];
   segStates = [];
   found.clear();
   finished = false;
+  planted = false;
   lastSavedId = null;
 
   scale = 1; tx = 0; ty = 0;
@@ -792,49 +947,118 @@ function start() {
   $("timer").textContent = "0:00";
   $("end").hidden = true;
   $("game").hidden = false;
+  $("round-bar").hidden = true;
+  $("bio").hidden = true;
   $("save-form").hidden = false;
   $("save-err").hidden = true;
   $("save-note").hidden = true;
   $("save-btn").disabled = false;
+  $("save-btn").textContent = "Guardar en el ranking";
+
+  renderStreak();
+  updatePlantButton();
   showRound();
   startTimer();
   refreshLeaderboard();
 }
 
 function showRound() {
+  clearAutoNext();
   const a = A[order[idx]];
   tries = 0;
+  roundSec = 0;
   locked = false;
+  currentRevealed = null;
   renderProgressStrip();
   renderDots();
   renderOverlay();
+  $("round-bar").hidden = true;
   $("bio").hidden = true;
   $("toast").classList.remove("show");
   $("name").textContent = a[0];
   $("hint-box").hidden = true;
   $("hint-box").textContent = "";
   $("btn-hint").hidden = false;
-  $("prog").textContent = `Artista ${idx + 1} de ${A.length}`;
-  $("score").textContent = `✓ ${score}`;
+  $("prog").textContent = `Artista ${idx + 1} de ${order.length}`;
+  $("score").textContent = `${score} pts`;
+  updateLiveRank();
+  updatePlantButton();
 }
 
-function reveal(a, ok) {
+function calcRoundPoints() {
+  const base = tries === 0 ? 100 : (tries === 1 ? 50 : 25);
+  const speedBonus = roundSec <= 5 ? 20 : (roundSec <= 10 ? 10 : (roundSec <= 15 ? 5 : 0));
+  const streakBonus = (tries === 0 && streak >= 2) ? 10 : 0;
+  return { total: base + speedBonus + streakBonus, base, speedBonus, streakBonus };
+}
+
+function openBioSheet() {
+  if (!currentRevealed) return;
+  clearAutoNext();
+  $("round-bar").hidden = true;
+  const bio = $("bio");
+  bio.classList.toggle("revealed", !currentRevealedOk);
+  $("bn").textContent = currentRevealed[0];
+  $("br").textContent = "Hace de " + currentRevealed[1].toLowerCase();
+  $("bt").textContent = currentRevealed[5];
+  $("next").textContent = idx === order.length - 1 ? "Ver resultado y ranking" : "Siguiente artista";
+  bio.hidden = false;
+}
+
+function reveal(a, ok, gained) {
   locked = true;
+  completed++;
   found.add(order[idx]);
+  currentRevealed = a;
+  currentRevealedOk = ok;
+
   if (ok && tries === 0) { results.push("🟩"); segStates[idx] = "ok"; }
   else if (ok) { results.push("🟨"); segStates[idx] = "mid"; }
   else { results.push("⬜"); segStates[idx] = "miss"; }
+
   renderProgressStrip();
+  renderStreak();
   renderOverlay(a, ok ? "#24b362" : "#e5a920");
   centerOn(a);
+  updateLiveRank();
+  updatePlantButton();
 
-  const bio = $("bio");
-  bio.classList.toggle("revealed", !ok);
-  $("bn").textContent = a[0];
-  $("br").textContent = "Hace de " + a[1].toLowerCase();
-  $("bt").textContent = a[5];
-  $("next").textContent = idx === A.length - 1 ? "Ver resultado y ranking" : "Siguiente artista";
-  bio.hidden = false;
+  // Muestra barra rápida no bloqueante con auto-avance y botón opcional de biografía
+  const bar = $("round-bar");
+  bar.classList.toggle("revealed", !ok);
+  if (ok) {
+    const extras = [];
+    if (gained.speedBonus) extras.push(`+${gained.speedBonus} rápido`);
+    if (gained.streakBonus) extras.push(`+${gained.streakBonus} racha 🔥`);
+    $("rb-title").textContent = `${tries === 0 ? "¡A la primera!" : "¡Correcto!"} +${gained.total} pts`;
+    $("rb-sub").textContent = `${a[0]} (${a[1].toLowerCase()})${extras.length ? " · " + extras.join(" · ") : ""}`;
+  } else {
+    $("rb-title").textContent = `Aquí está ${a[0]}`;
+    $("rb-sub").textContent = `Hace de ${a[1].toLowerCase()} · 0 pts`;
+  }
+  $("rb-next").textContent = idx === order.length - 1 ? "Resultado →" : "Siguiente →";
+  bar.hidden = false;
+
+  // Barra visual de auto-avance
+  const delay = ok ? 2100 : 3000;
+  const fill = $("rb-fill");
+  fill.style.transition = "none";
+  fill.style.transform = "scaleX(1)";
+  void fill.offsetWidth;
+  fill.style.transition = `transform ${delay}ms linear`;
+  fill.style.transform = "scaleX(0)";
+
+  clearAutoNext();
+  autoNextTimer = setTimeout(advanceRound, delay);
+}
+
+function advanceRound() {
+  clearAutoNext();
+  $("round-bar").hidden = true;
+  $("bio").hidden = true;
+  idx++;
+  if (idx >= order.length) finishGame(false);
+  else showRound();
 }
 
 function handleTap(clientX, clientY) {
@@ -851,23 +1075,28 @@ function handleTap(clientX, clientY) {
 
   const t = order[idx], a = A[t];
   if (best === t) {
-    if (tries === 0) score++;
-    $("score").textContent = `✓ ${score}`;
+    hits++;
+    streak = tries === 0 ? streak + 1 : 0;
+    const gained = calcRoundPoints();
+    score += gained.total;
+    $("score").textContent = `${score} pts`;
     navigator.vibrate?.(25);
-    showToast(tries === 0 ? "¡A la primera!" : "¡Correcto!", "ok");
-    reveal(a, true);
+    $("toast").classList.remove("show");
+    reveal(a, true, gained);
   } else {
     tries++;
+    streak = 0;
     renderDots();
+    renderStreak();
     navigator.vibrate?.([30, 30, 30]);
     renderOverlay(null, null, [x, y]);
     if (tries >= 3) {
-      showToast("Aquí está " + a[0], "warn");
-      reveal(a, false);
+      $("toast").classList.remove("show");
+      reveal(a, false, { total: 0 });
     } else if (best === null) {
-      showToast("Ahí no hay nadie. Prueba otra vez.", "bad");
+      showErrorToast("Ahí no hay nadie. Prueba otra vez.");
     } else {
-      showToast(`Ese es ${A[best][0]} (${A[best][1].toLowerCase()}). Sigue buscando.`, "bad");
+      showErrorToast(`Ese es ${A[best][0]} (${A[best][1].toLowerCase()}). Sigue buscando.`);
     }
   }
 }
@@ -879,27 +1108,43 @@ $("btn-hint").onclick = () => {
   $("btn-hint").hidden = true;
 };
 
-$("next").onclick = () => {
-  idx++;
-  if (idx >= A.length) finishGame();
-  else showRound();
-};
+$("rb-bio").onclick = openBioSheet;
+$("rb-next").onclick = advanceRound;
+$("next").onclick = advanceRound;
+$("plant-btn").onclick = () => finishGame(true);
 
-function finishGame() {
+function finishGame(wasPlanted) {
+  clearAutoNext();
   finished = true;
   locked = true;
+  planted = wasPlanted;
   clearInterval(timerId);
+
+  $("round-bar").hidden = true;
   $("bio").hidden = true;
   $("game").hidden = true;
   $("end").hidden = false;
 
-  $("fin").textContent = `${score} / ${A.length}`;
-  const msg = score >= A.length * 0.85
-    ? "¡Nivel experto! Conoces el mural al dedillo."
-    : score >= A.length * 0.55
-      ? "¡Muy buen ojo! Con otra ronda lo clavas."
-      : "Ahora ya conoces a todos. ¡Vuelve a intentarlo!";
-  $("finp").textContent = `Aciertos a la primera · ${fmtTime(elapsedSec)} · ${msg}`;
+  const playedCount = wasPlanted ? completed : order.length;
+  $("end-badge").textContent = wasPlanted
+    ? `✦ TE PLANTASTE CON ${playedCount} ARTISTAS ✦`
+    : "✦ PARTIDA COMPLETADA ✦";
+  $("fin").textContent = `${score} pts`;
+
+  const pos = projectedPosition(score, elapsedSec);
+  const rankMsg = $("end-rank-msg");
+  rankMsg.textContent = pos <= 3
+    ? `🏆 ¡Entras directo en el ${pos}.º puesto del podio!`
+    : `📈 Tu puntuación te sitúa ${pos}.º en el ranking`;
+  rankMsg.hidden = false;
+
+  const pct = playedCount ? hits / playedCount : 0;
+  const msg = pct >= 0.9
+    ? "¡Nivel experto! Dominas el mural."
+    : pct >= 0.6
+      ? "¡Muy buen ojo! Otra ronda y bates el récord."
+      : "Ya te suenan casi todos. ¡Vuelve a intentarlo!";
+  $("finp").textContent = `${hits}/${playedCount} encontrados · ${fmtTime(elapsedSec)} · ${msg}`;
   $("emojis").textContent = results.join("");
 
   $("ufirst").value = localStorage.getItem("pesebre_last_first") || "";
@@ -943,11 +1188,13 @@ async function fetchLeaderboard() {
 }
 
 async function saveScoreEntry(displayName, firstRaw, lastRaw) {
+  const playedCount = planted ? completed : order.length;
   const entry = {
     id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
     name: displayName,
     score,
-    total: A.length,
+    total: playedCount,
+    hits,
     timeSec: elapsedSec,
     date: Date.now()
   };
@@ -960,7 +1207,7 @@ async function saveScoreEntry(displayName, firstRaw, lastRaw) {
         body: JSON.stringify(entry)
       });
       if (!res.ok) {
-        return { ok: false, error: "Ese nombre no está permitido. Usa tu nombre y la inicial de tu apellido." };
+        return { ok: false, error: "No se pudo guardar. Revisa el nombre o las reglas de Firebase." };
       }
     } catch {
       return { ok: false, error: "Sin conexión para guardar en el ranking. Inténtalo de nuevo." };
@@ -997,7 +1244,7 @@ function renderBoard(container, entries) {
     const m = document.createElement("div"); m.className = "pod-medal"; m.textContent = s.medal;
     if (e) {
       const n = document.createElement("div"); n.className = "pod-name"; n.textContent = e.name;
-      const sc = document.createElement("div"); sc.className = "pod-score"; sc.textContent = `${e.score}/${e.total || A.length}`;
+      const sc = document.createElement("div"); sc.className = "pod-score"; sc.textContent = `${e.score} pts`;
       const tm = document.createElement("div"); tm.className = "pod-time"; tm.textContent = fmtTime(e.timeSec || 0);
       col.append(rk, m, n, sc, tm);
     } else {
@@ -1017,7 +1264,7 @@ function renderBoard(container, entries) {
       li.className = "lb-row" + (e.id && e.id === lastSavedId ? " me" : "");
       const pos = document.createElement("span"); pos.className = "lb-pos"; pos.textContent = k + 4;
       const nm = document.createElement("span"); nm.className = "lb-name"; nm.textContent = e.name;
-      const sc = document.createElement("span"); sc.className = "lb-pts"; sc.textContent = `${e.score}/${e.total || A.length}`;
+      const sc = document.createElement("span"); sc.className = "lb-pts"; sc.textContent = `${e.score} pts`;
       const tm = document.createElement("span"); tm.className = "lb-time"; tm.textContent = fmtTime(e.timeSec || 0);
       li.append(pos, nm, sc, tm);
       ol.appendChild(li);
@@ -1028,8 +1275,10 @@ function renderBoard(container, entries) {
 
 async function refreshLeaderboard() {
   const { entries, mode } = await fetchLeaderboard();
+  cachedBoard = entries;
   $("lb-mode").textContent = mode;
   renderBoard($("lb-body"), entries);
+  updateLiveRank();
 }
 
 function showFormError(msg) {
@@ -1080,7 +1329,8 @@ $("save-form").addEventListener("submit", async e => {
 });
 
 $("share-btn").onclick = async () => {
-  const txt = `El pesebre del arte ✦\n${score}/${A.length} a la primera en ${fmtTime(elapsedSec)}\n${results.join("")}\n${location.href}`;
+  const playedCount = planted ? completed : order.length;
+  const txt = `El pesebre del arte ✦\n${score} pts (${hits}/${playedCount} artistas en ${fmtTime(elapsedSec)})\n${results.join("")}\n${location.href}`;
   if (navigator.share) {
     try { await navigator.share({ title: "El pesebre del arte", text: txt }); return; } catch {}
   }
